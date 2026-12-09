@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WOMEN POWER | Kadınlara Özel Spor & Pilates Stüdyosu</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -62,17 +61,14 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-wpPink selection:text-white">
 
-  <!-- Üst Bilgilendirme / Test Barı (Üyeler için gizlendi) -->
-  <div id="topTestBar" class="hidden bg-[#14070E] border-b border-pink-500/20 px-4 py-2 text-xs">
+  <!-- Üst Bilgilendirme / Test Barı -->
+  <div class="bg-[#14070E] border-b border-pink-500/20 px-4 py-2 text-xs">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-pink-200/90">
         <span class="inline-block w-2 h-2 rounded-full bg-wpPink animate-pulse"></span>
         <span>Türkiye Saati (TR): <strong id="trClock" class="text-white font-semibold">--:--:--</strong></span>
         <span id="bookingStatusPill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-pink-500/20 text-pink-300 border border-pink-500/30">
           Kontrol ediliyor...
-        </span>
-        <span id="dbBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-800 text-zinc-300 border border-white/10">
-          Yerel Mod
         </span>
       </div>
 
@@ -116,7 +112,7 @@
 
       <div class="flex items-center gap-2.5">
         <button onclick="openAdminModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-wpSurface hover:bg-zinc-800 text-zinc-200 border border-white/10 transition cursor-pointer">
-          Müdür Paneli
+          Yönetici Paneli
         </button>
         <a href="#program" class="pink-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white shadow-neonSm">
           Randevu Al
@@ -138,12 +134,15 @@
           <span class="pink-gradient-text">Formunu Zirveye Taşı.</span>
         </h1>
         <p class="text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Women Power'da pilates randevuları <strong class="text-white">sadece ilgili gün saat 09:00'da</strong> açılır. Her üyenin Pazartesi–Pazar haftasında <strong class="text-white">2 ders hakkı</strong> bulunur.
+          Women Power'da pilates seansları her gün <strong class="text-white">saat 09:00'da</strong> otomatik açılır. Sana uygun saati seç, saniyeler içinde yerini ayırt; kontenjan dolduğunda sistem otomatik kapanır.
         </p>
         <div class="flex flex-wrap items-center gap-3.5 pt-2">
           <a href="#program" class="pink-btn px-6 py-3.5 rounded-xl font-bold text-white text-sm sm:text-base shadow-neon">
             Bugünkü Derslere Bak
           </a>
+          <button onclick="openAdminModal()" class="px-5 py-3.5 rounded-xl font-semibold text-sm bg-wpCard hover:bg-wpSurface text-pink-200 border border-pink-500/30 transition cursor-pointer">
+            Kontenjan & Kayıt Yönetimi
+          </button>
         </div>
       </div>
 
@@ -152,25 +151,25 @@
           <div class="flex items-center justify-between border-b border-white/10 pb-4">
             <div>
               <p class="text-xs uppercase tracking-wider text-pink-300 font-semibold">Hızlı Kural Özeti</p>
-              <h2 class="font-display text-xl font-bold text-white mt-0.5">Randevu Kuralları</h2>
+              <h2 class="font-display text-xl font-bold text-white mt-0.5">Randevu Sistemi</h2>
             </div>
             <span class="px-3 py-1 rounded-full bg-pink-500/15 text-wpPinkSoft text-xs font-bold border border-pink-500/30">
-              Haftada 2 Hak
+              09:00 Açılış
             </span>
           </div>
 
           <ul class="space-y-3 text-sm text-zinc-300">
             <li class="flex items-start gap-3">
               <span class="text-wpPink font-bold">01.</span>
-              <span>Randevular <strong class="text-white">sadece o gün saat 09:00'da</strong> açılır; diğer günler için önceden randevu alınamaz.</span>
+              <span>Randevular her gün <strong class="text-white">09:00</strong>'da otomatik aktifleşir; öncesinde butonlar kilitlidir.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="text-wpPink font-bold">02.</span>
-              <span>Her üyenin <strong class="text-white">Pazartesi–Pazar haftasında 2 pilates hakkı</strong> vardır; 3. hakta sistem uyarı verir.</span>
+              <span>Her seansın belli kontenjanı vardır; <strong class="text-white">dolduğu an "DOLDU"</strong> ekranına geçer.</span>
             </li>
             <li class="flex items-start gap-3">
               <span class="text-wpPink font-bold">03.</span>
-              <span><strong class="text-pink-300">Son 2 saat kala iptal edilen randevular</strong>, başkalarının randevu almasına engel olduğunuz için yine de <strong class="text-white">hakkınızdan düşülecektir.</strong></span>
+              <span>Pzt–Çar–Cum ve Sal–Per akşam saatlerine kadar, Cumartesi 11:00 itibarıyla dersler açıktır. <strong class="text-pink-300">Pazar ders yoktur.</strong></span>
             </li>
           </ul>
         </div>
@@ -187,47 +186,19 @@
           Günlük Ders Programı & Randevu
         </h2>
       </div>
-      <div class="flex items-center gap-3">
-        <button onclick="refreshFromCloud()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-wpCard hover:bg-wpSurface text-pink-200 border border-white/10 transition cursor-pointer">
-          ↻ Yenile
-        </button>
-        <div id="todayInfoBadge" class="text-xs text-zinc-300 bg-wpCard border border-pink-500/25 px-4 py-2.5 rounded-xl">
-          Bugün: <strong class="text-pink-300">--</strong>
-        </div>
+      <div class="text-xs text-zinc-400 bg-wpCard border border-white/10 px-4 py-2.5 rounded-xl">
+        Seans Kapasitesi Varsayılan: <strong class="text-pink-300">10 Kişi</strong> • Aynı numara tek kayıt alabilir
       </div>
     </div>
 
     <!-- Gün Seçici Sekmeler -->
     <div id="dayTabs" class="grid grid-cols-4 sm:grid-cols-7 gap-2 bg-wpCard p-2 rounded-2xl border border-white/10"></div>
 
-    <!-- İptal ve Haftalık Hak Bilgilendirme Şeridi -->
-    <div class="rounded-2xl bg-wpCard border border-pink-500/25 px-5 py-3.5 flex items-center gap-3 text-xs sm:text-sm text-zinc-300">
-      <span class="text-wpPink text-base shrink-0">⚠️</span>
-      <p>
-        <strong class="text-white">Önemli Hatırlatma:</strong> Her üyenin Pazartesi–Pazar haftasında <strong class="text-white">2 pilates hakkı</strong> vardır. Son 2 saat kala iptal edilen randevular, başkalarının randevu almasına engel olduğunuz için yine de <strong class="text-pink-300">hakkınızdan düşülecektir.</strong>
-      </p>
-    </div>
-
-    <!-- Diğer Gün Uyarı Bandı -->
-    <div id="otherDayBanner" class="hidden rounded-2xl bg-wpSurface border border-white/15 p-5 flex items-center justify-between gap-4">
-      <div class="space-y-1">
-        <div class="inline-flex items-center gap-2 text-pink-300 font-bold text-sm">
-          <span>📅</span> Sadece O Günün Randevuları Açılır
-        </div>
-        <p class="text-sm text-zinc-300">
-          Şu an farklı bir günün ders programını görüntülüyorsunuz. Randevu işlemleri sadece <strong id="otherDayTodayName" class="text-white">bugün</strong> saat 09:00 itibarıyla aktiftir.
-        </p>
-      </div>
-      <button onclick="selectToday()" class="pink-btn px-4 py-2.5 rounded-xl text-xs font-bold text-white shrink-0 cursor-pointer">
-        Bugüne Dön
-      </button>
-    </div>
-
-    <!-- 09:00 Kapalı Uyarı Bandı -->
+    <!-- 09:00 Kapalı Uyarı Bandı (09:00 öncesi aktif) -->
     <div id="lockedBanner" class="hidden rounded-2xl bg-gradient-to-r from-pink-950/80 via-[#1E0B16] to-pink-950/80 border border-wpPink/40 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="space-y-1">
         <div class="inline-flex items-center gap-2 text-wpPink font-bold text-sm">
-          <span>🔒</span> Bugünkü Randevular Henüz Açılmadı
+          <span>🔒</span> Randevular Henüz Açılmadı
         </div>
         <p class="text-sm text-zinc-200">
           Randevular her gün <strong class="text-white">saat 09:00'da</strong> otomatik açılmaktadır. 09:00 olduğunda ekran yenilenmeden randevu alabilirsin.
@@ -240,11 +211,7 @@
     </div>
 
     <!-- Ders Kartları veya Pazar Bilgilendirmesi -->
-    <div id="sessionsContainer">
-      <div class="rounded-3xl bg-wpCard border border-white/10 p-10 text-center text-sm text-zinc-400">
-        Ders programı yükleniyor...
-      </div>
-    </div>
+    <div id="sessionsContainer"></div>
   </main>
 
   <!-- Salon Hakkında & İletişim -->
@@ -258,10 +225,10 @@
         </p>
       </div>
       <div class="bg-wpCard border border-white/10 rounded-2xl p-6 space-y-2">
-        <div class="text-wpPink font-bold text-sm">02 / GÜNLÜK RANDEVU DÜZENİ</div>
-        <h3 class="font-display text-lg font-bold text-white">Adil Katılım Sistemi</h3>
+        <div class="text-wpPink font-bold text-sm">02 / DÜZENLİ HAFTALIK AKIŞ</div>
+        <h3 class="font-display text-lg font-bold text-white">Net Saatler, Sürpriz Yok</h3>
         <p class="text-sm text-zinc-400">
-          Haftada 2 ders hakkı, günlük 09:00 açılış ve son 2 saat iptal kuralı ile herkes için eşit katılım.
+          Hafta içi ve Cumartesi belirlenen saatlerde düzenli pilates seansları; Pazar günleri dinlenme günü.
         </p>
       </div>
       <div class="bg-wpCard border border-white/10 rounded-2xl p-6 space-y-3">
@@ -321,18 +288,13 @@
           />
         </div>
 
-        <div class="rounded-xl bg-pink-950/40 border border-pink-500/30 p-3 text-[11px] text-pink-200 leading-relaxed space-y-1">
-          <div>• Pazartesi–Pazar haftasında en fazla <strong>2 pilates hakkı</strong> kullanılabilir.</div>
-          <div>• ⚠️ Son 2 saat kala iptal edilen randevular, başkalarının randevu almasına engel olduğunuz için yine de hakkınızdan düşülecektir.</div>
-        </div>
-
         <div id="bookingError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-500/30 rounded-xl px-3.5 py-2.5"></div>
 
         <div class="flex items-center gap-3 pt-2">
           <button type="button" onclick="closeBookingModal()" class="flex-1 py-3 rounded-xl bg-wpSurface hover:bg-zinc-800 text-sm font-semibold text-zinc-300 transition cursor-pointer">
             Vazgeç
           </button>
-          <button id="bookingSubmitBtn" type="submit" class="flex-1 py-3 rounded-xl pink-btn text-sm font-bold text-white shadow-neonSm cursor-pointer">
+          <button type="submit" class="flex-1 py-3 rounded-xl pink-btn text-sm font-bold text-white shadow-neonSm cursor-pointer">
             Randevuyu Onayla
           </button>
         </div>
@@ -340,23 +302,13 @@
     </div>
   </div>
 
-  <!-- Müdür / Yönetici Paneli Modalı -->
+  <!-- Yönetici Paneli Modalı -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-wpCard border border-pink-500/35 rounded-3xl max-w-5xl w-full p-6 space-y-6 my-8 shadow-2xl">
-      <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-        <div class="flex items-center gap-3">
-          <button
-            onclick="returnToSchedule()"
-            title="Genel Ders Programına Dön"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-wpSurface hover:bg-zinc-800 border border-white/15 text-xs font-semibold text-pink-200 transition cursor-pointer"
-          >
-            <span class="text-base leading-none">←</span>
-            <span>Ders Programına Dön</span>
-          </button>
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-wpPink">Salon Yönetimi</span>
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Müdür Kontrol Paneli</h3>
-          </div>
+    <div class="bg-wpCard border border-pink-500/35 rounded-3xl max-w-3xl w-full p-6 space-y-6 my-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-wpPink">Salon Yönetimi</span>
+          <h3 class="font-display text-2xl font-bold text-white">Yönetici Paneli</h3>
         </div>
         <button onclick="closeAdminModal()" class="text-zinc-400 hover:text-white text-xl cursor-pointer">✕</button>
       </div>
@@ -364,7 +316,7 @@
       <!-- Giriş Ekranı -->
       <div id="adminLoginBox" class="space-y-4 py-4">
         <p class="text-sm text-zinc-300">
-          Günlere ders eklemek, saat/kontenjan değiştirmek, üye kayıtlarını yönetmek veya aylık katılım arşivini incelemek için yönetici şifresini girin.
+          Kayıtlı üyeleri görüntülemek, ders eklemek veya kapasite ayarlamak için yönetici şifresini girin. (Varsayılan şifre: <code class="text-pink-300">wp2026</code>)
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <input
@@ -380,93 +332,41 @@
         <p id="adminPassError" class="hidden text-xs text-rose-400">Şifre hatalı. Tekrar deneyin.</p>
       </div>
 
-      <!-- Müdür İçeriği -->
+      <!-- Yönetici İçeriği -->
       <div id="adminPanelContent" class="hidden space-y-6">
-        <!-- Panel Sekmeleri -->
-        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
-          <button id="tabScheduleBtn" onclick="switchAdminTab('schedule')" class="pink-btn px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">
-            Günlük Ders & Kayıt Yönetimi
-          </button>
-          <button id="tabArchiveBtn" onclick="switchAdminTab('archive')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-wpSurface hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer">
-            Aylık Katılım Arşivi & PDF
-          </button>
-        </div>
-
-        <!-- 1. Sekme: Günlük Ders & Kayıt Yönetimi -->
-        <div id="adminScheduleSection" class="space-y-6">
-          <form onsubmit="addCustomSession(event)" class="bg-wpSurface/80 border border-white/10 rounded-2xl p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-bold text-pink-300">Seçili veya İstenen Güne Yeni Ders Ekle</h4>
-              <span class="text-[11px] text-zinc-400">Gün seçtiğinizde alttaki ders listesi otomatik olarak o güne geçer</span>
-            </div>
-            <div class="grid sm:grid-cols-4 gap-3">
-              <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Gün</label>
-                <select id="newSessionDay" onchange="onAdminDayChange(this.value)" class="w-full rounded-xl bg-wpBlack border border-white/15 px-3 py-2.5 text-sm text-white">
-                  <option value="1">Pazartesi</option>
-                  <option value="2">Salı</option>
-                  <option value="3">Çarşamba</option>
-                  <option value="4">Perşembe</option>
-                  <option value="5">Cuma</option>
-                  <option value="6">Cumartesi</option>
-                  <option value="0">Pazar</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Saat</label>
-                <input id="newSessionTime" type="time" value="18:00" required class="w-full rounded-xl bg-wpBlack border border-white/15 px-3 py-2.5 text-sm text-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Ders Adı</label>
-                <input id="newSessionTitle" type="text" value="Pilates Seansı" required placeholder="Ders Adı" class="w-full rounded-xl bg-wpBlack border border-white/15 px-3 py-2.5 text-sm text-white" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-zinc-400 mb-1">Kontenjan</label>
-                <input id="newSessionCap" type="number" min="1" max="50" value="10" required placeholder="Kontenjan" class="w-full rounded-xl bg-wpBlack border border-white/15 px-3 py-2.5 text-sm text-white" />
-              </div>
-            </div>
-            <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
-              <button type="button" onclick="resetDefaultSchedule()" class="text-xs text-zinc-400 hover:text-rose-400 underline cursor-pointer">
-                Varsayılan Haftalık Programa Sıfırla
-              </button>
-              <button type="submit" class="pink-btn px-5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">
-                + Ders Ekle
-              </button>
-            </div>
-          </form>
-
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-sm font-bold text-white">Seçili Gün Dersleri, Saat/Kontenjan Düzenleme & Kayıtlar</h4>
-              <span id="adminSelectedDayLabel" class="text-xs text-pink-300 font-semibold"></span>
-            </div>
-            <div id="adminSessionsList" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+        <!-- Yeni Seans Ekle -->
+        <form onsubmit="addCustomSession(event)" class="bg-wpSurface/80 border border-white/10 rounded-2xl p-4 space-y-3">
+          <h4 class="text-sm font-bold text-pink-300">Yeni Pilates Seansı Ekle</h4>
+          <div class="grid sm:grid-cols-4 gap-3">
+            <select id="newSessionDay" class="rounded-xl bg-wpBlack border border-white/15 px-3 py-2.5 text-sm text-white">
+              <option value="1">Pazartesi</option>
+              <option value="2">Salı</option>
+              <option value="3">Çarşamba</option>
+              <option value="4">Perşembe</option>
+              <option value="5">Cuma</option>
+              <option value="6">Cumartesi</option>
+            </select>
+            <input id="newSessionTime" type="time" required class="rounded-xl bg-wpBlack border border-white/15 px-3 py-2.5 text-sm text-white" />
+            <input id="newSessionTitle" type="text" value="Mat Pilates" required placeholder="Ders Adı" class="rounded-xl bg-wpBlack border border-white/15 px-3 py-2.5 text-sm text-white" />
+            <input id="newSessionCap" type="number" min="1" max="50" value="10" required placeholder="Kontenjan" class="rounded-xl bg-wpBlack border border-white/15 px-3 py-2.5 text-sm text-white" />
           </div>
-        </div>
-
-        <!-- 2. Sekme: Aylık Katılım Arşivi & PDF -->
-        <div id="adminArchiveSection" class="hidden space-y-4">
-          <div class="bg-wpSurface/80 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
-            <div class="space-y-1">
-              <h4 class="text-sm font-bold text-pink-300">Aylık Katılım Arşivi (Günlük Otomatik Güncellenir)</h4>
-              <p class="text-xs text-zinc-400">
-                Seçilen ay için hangi gün, hangi saatte, kaç kişi ve kimlerin randevu aldığı günlük olarak listelenir.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <input
-                id="archiveMonthPicker"
-                type="month"
-                onchange="renderMonthlyArchive()"
-                class="rounded-xl bg-wpBlack border border-white/15 px-3 py-2 text-xs text-white"
-              />
-              <button onclick="downloadArchivePDF()" class="pink-btn px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">
-                📄 PDF İndir
-              </button>
-            </div>
+          <div class="flex justify-between items-center pt-1">
+            <button type="button" onclick="resetDefaultSchedule()" class="text-xs text-zinc-400 hover:text-rose-400 underline cursor-pointer">
+              Varsayılan Haftalık Programa Sıfırla
+            </button>
+            <button type="submit" class="pink-btn px-5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">
+              + Seans Ekle
+            </button>
           </div>
+        </form>
 
-          <div id="monthlyArchiveContent" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1"></div>
+        <!-- Seçili Günün Kayıtları -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-white">Seçili Gün Seansları & Üye Kayıtları</h4>
+            <span id="adminSelectedDayLabel" class="text-xs text-pink-300 font-semibold"></span>
+          </div>
+          <div id="adminSessionsList" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
         </div>
       </div>
     </div>
@@ -476,21 +376,6 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-wpSurface border border-wpPink/60 text-white px-4 py-3 rounded-2xl shadow-neon text-sm font-semibold"></div>
 
   <script>
-    // =========================================================================
-    // SUPABASE BİLGİLERİ:
-    const SUPABASE_URL = 'https://aclhicpyhgfgyxieshgx.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_xroRmh8D-63yuWPu0wiztw_fZqHQanR';
-    // =========================================================================
-
-    const hasSupabaseConfig =
-      SUPABASE_URL.startsWith('https://') &&
-      !SUPABASE_URL.includes('BURAYA_') &&
-      !SUPABASE_ANON_KEY.includes('BURAYA_');
-
-    const supabaseClient = hasSupabaseConfig && window.supabase
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
-
     const DAYS = [
       { id: 1, name: 'Pazartesi', short: 'Pzt' },
       { id: 2, name: 'Salı', short: 'Sal' },
@@ -501,6 +386,11 @@
       { id: 0, name: 'Pazar', short: 'Paz' },
     ];
 
+    // Kullanıcının verdiği saat düzeni:
+    // Pzt, Çar, Cuma: 1 3 5 7 8 -> 13:00, 15:00, 17:00, 19:00, 20:00
+    // Salı, Perşembe: 1 3 6 7 8 9 -> 13:00, 15:00, 18:00, 19:00, 20:00, 21:00
+    // Cumartesi: 11 1 3 5 -> 11:00, 13:00, 15:00, 17:00
+    // Pazar: Ders yok
     const DEFAULT_SCHEDULE = {
       1: ['13:00', '15:00', '17:00', '19:00', '20:00'],
       2: ['13:00', '15:00', '18:00', '19:00', '20:00', '21:00'],
@@ -511,10 +401,8 @@
       0: []
     };
 
-    const STORAGE_KEY = 'wp_pilates_state_v3';
-    const ARCHIVE_KEY = 'wp_monthly_archive_v1';
-    const ADMIN_PASS = 'WP210911.pw';
-    const WEEKLY_LIMIT = 2;
+    const STORAGE_KEY = 'wp_pilates_state_v1';
+    const ADMIN_PASS = 'wp2026';
 
     function buildInitialSessions() {
       const list = [];
@@ -534,142 +422,30 @@
       return list;
     }
 
-    let state = {
-      sessions: [],
-      archive: [],
-      simulationMode: 'auto'
-    };
+    let state = loadState();
     let selectedDay = getTurkeyDay();
     let activeBookingSessionId = null;
     let isAdminLoggedIn = false;
 
-    function saveLocalFallback() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        sessions: state.sessions,
-        simulationMode: 'auto'
-      }));
-      localStorage.setItem(ARCHIVE_KEY, JSON.stringify(state.archive));
-    }
-
-    function loadLocalFallback() {
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.sessions) && parsed.sessions.length) {
-            return parsed.sessions;
-          }
+          return {
+            sessions: Array.isArray(parsed.sessions) ? parsed.sessions : buildInitialSessions(),
+            simulationMode: parsed.simulationMode || 'auto' // 'auto' | 'open' | 'locked'
+          };
         }
       } catch (e) {}
-      return buildInitialSessions();
+      return {
+        sessions: buildInitialSessions(),
+        simulationMode: 'auto'
+      };
     }
 
-    function loadLocalArchive() {
-      try {
-        const raw = localStorage.getItem(ARCHIVE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
-        }
-      } catch (e) {}
-      return [];
-    }
-
-    async function seedDefaultSessionsToSupabase() {
-      const defaults = buildInitialSessions().map(s => ({
-        id: s.id,
-        day: s.day,
-        time: s.time,
-        title: s.title,
-        capacity: s.capacity
-      }));
-      await supabaseClient.from('wp_sessions').upsert(defaults, { onConflict: 'id' });
-    }
-
-    async function refreshFromCloud() {
-      if (!supabaseClient) {
-        state.sessions = loadLocalFallback();
-        state.archive = loadLocalArchive();
-        renderAll();
-        return;
-      }
-
-      const { data: sessionsData, error: sErr } = await supabaseClient
-        .from('wp_sessions')
-        .select('*');
-
-      if (sErr) {
-        state.sessions = loadLocalFallback();
-        state.archive = loadLocalArchive();
-        renderAll();
-        return;
-      }
-
-      if (!sessionsData || sessionsData.length === 0) {
-        await seedDefaultSessionsToSupabase();
-        return refreshFromCloud();
-      }
-
-      const { data: bookingsData } = await supabaseClient
-        .from('wp_bookings')
-        .select('*')
-        .order('created_at', { ascending: true });
-
-      const bySession = {};
-      const archiveList = [];
-      const sessionMap = {};
-      sessionsData.forEach(s => { sessionMap[s.id] = s; });
-
-      (bookingsData || []).forEach(b => {
-        if (!bySession[b.session_id]) bySession[b.session_id] = [];
-        const createdIso = b.created_at || new Date().toISOString();
-        const dateKey = getTurkeyDateKey(new Date(createdIso));
-        const item = {
-          id: b.id,
-          sessionId: b.session_id,
-          sessionDay: sessionMap[b.session_id]?.day ?? getTurkeyDay(),
-          sessionTime: sessionMap[b.session_id]?.time || '',
-          sessionTitle: sessionMap[b.session_id]?.title || 'Pilates Seansı',
-          name: b.member_name,
-          phone: b.member_phone,
-          createdAt: b.created_time,
-          dateKey
-        };
-        bySession[b.session_id].push(item);
-        archiveList.push(item);
-      });
-
-      state.sessions = sessionsData.map(s => ({
-        id: s.id,
-        day: s.day,
-        time: s.time,
-        title: s.title,
-        capacity: s.capacity,
-        bookings: bySession[s.id] || []
-      }));
-
-      const localArch = loadLocalArchive();
-      const mergedMap = {};
-      [...localArch, ...archiveList].forEach(rec => {
-        if (rec && rec.id) mergedMap[rec.id] = rec;
-      });
-      state.archive = Object.values(mergedMap);
-
-      saveLocalFallback();
-      renderAll();
-      if (isAdminLoggedIn) {
-        renderAdminSessions();
-        renderMonthlyArchive();
-      }
-    }
-
-    function setupRealtime() {
-      if (!supabaseClient) return;
-      supabaseClient
-        .channel('wp-live-sync')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'wp_sessions' }, () => refreshFromCloud())
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'wp_bookings' }, () => refreshFromCloud())
-        .subscribe();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function getTurkeyNowParts() {
@@ -688,26 +464,11 @@
       const map = {};
       parts.forEach(p => { map[p.type] = p.value; });
       return {
-        year: map.year,
-        month: map.month,
-        day: map.day,
         hour: Number(map.hour),
         minute: Number(map.minute),
         second: Number(map.second),
-        formattedClock: `${map.hour}:${map.minute}:${map.second}`,
-        dateKey: `${map.year}-${map.month}-${map.day}`,
-        monthKey: `${map.year}-${map.month}`
+        formattedClock: `${map.hour}:${map.minute}:${map.second}`
       };
-    }
-
-    function getTurkeyDateKey(dateObj) {
-      const formatter = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Europe/Istanbul',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      });
-      return formatter.format(dateObj);
     }
 
     function getTurkeyDay() {
@@ -720,68 +481,11 @@
       return map[trDateStr] ?? now.getDay();
     }
 
-    function getCurrentMondayToSundayStartKey() {
-      const nowParts = getTurkeyNowParts();
-      const [y, m, d] = nowParts.dateKey.split('-').map(Number);
-      const utcDate = new Date(Date.UTC(y, m - 1, d));
-      const dayOfWeek = utcDate.getUTCDay();
-      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-      utcDate.setUTCDate(utcDate.getUTCDate() + diffToMonday);
-      const wy = utcDate.getUTCFullYear();
-      const wm = String(utcDate.getUTCMonth() + 1).padStart(2, '0');
-      const wd = String(utcDate.getUTCDate()).padStart(2, '0');
-      return `${wy}-${wm}-${wd}`;
-    }
-
-    function normalizeName(raw) {
-      return String(raw || '')
-        .trim()
-        .toLocaleLowerCase('tr-TR')
-        .replace(/\s+/g, ' ');
-    }
-
-    function normalizePhone(raw) {
-      return String(raw || '').replace(/\D/g, '');
-    }
-
-    function countWeeklyBookingsForMember(name, phone) {
-      const weekStartKey = getCurrentMondayToSundayStartKey();
-      const targetName = normalizeName(name);
-      const targetPhone = normalizePhone(phone);
-      const todayKey = getTurkeyNowParts().dateKey;
-
-      const allRecords = [];
-      state.sessions.forEach(s => {
-        (s.bookings || []).forEach(b => {
-          allRecords.push({
-            name: b.name,
-            phone: b.phone,
-            dateKey: b.dateKey || todayKey
-          });
-        });
-      });
-
-      const seenIds = new Set();
-      return allRecords.filter(r => {
-        const key = `${normalizeName(r.name)}|${normalizePhone(r.phone)}|${r.dateKey}`;
-        if (seenIds.has(key)) return false;
-        seenIds.add(key);
-
-        if (r.dateKey < weekStartKey) return false;
-        const nameMatch = targetName.length >= 2 && normalizeName(r.name) === targetName;
-        const phoneMatch = targetPhone.length >= 10 && normalizePhone(r.phone) === targetPhone;
-        return nameMatch || phoneMatch;
-      }).length;
-    }
-
-    function isBookingTimeOpen() {
+    function isBookingOpen() {
+      if (state.simulationMode === 'open') return true;
+      if (state.simulationMode === 'locked') return false;
       const { hour } = getTurkeyNowParts();
       return hour >= 9;
-    }
-
-    function isDayBookable(dayId) {
-      const today = getTurkeyDay();
-      return dayId === today && isBookingTimeOpen();
     }
 
     function getCountdownToNine() {
@@ -801,53 +505,33 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
     function toggleSimulation() {
-      state.simulationMode = 'auto';
+      const order = ['auto', 'open', 'locked'];
+      const next = order[(order.indexOf(state.simulationMode) + 1) % order.length];
+      state.simulationMode = next;
+      saveState();
       renderAll();
-    }
-
-    function selectToday() {
-      selectDay(getTurkeyDay());
-    }
-
-    function onAdminDayChange(dayValue) {
-      selectDay(Number(dayValue));
-    }
-
-    function returnToSchedule() {
-      closeAdminModal();
-      const programEl = document.getElementById('program');
-      if (programEl) {
-        programEl.scrollIntoView({ behavior: 'smooth' });
-      }
     }
 
     function renderDayTabs() {
       const container = document.getElementById('dayTabs');
-      const todayId = getTurkeyDay();
       container.innerHTML = DAYS.map(d => {
         const active = d.id === selectedDay;
-        const isToday = d.id === todayId;
-        const count = state.sessions.filter(s => s.day === d.id).length;
+        const isSunday = d.id === 0;
         return `
           <button
             onclick="selectDay(${d.id})"
-            class="py-2.5 px-2 rounded-xl text-center transition cursor-pointer relative ${
+            class="py-2.5 px-2 rounded-xl text-center transition cursor-pointer ${
               active
                 ? 'pink-btn text-white font-bold shadow-neonSm'
                 : 'bg-transparent hover:bg-wpSurface text-zinc-300 font-medium'
             }"
           >
-            <div class="text-xs sm:text-sm flex items-center justify-center gap-1">
-              <span>${d.short}</span>
-              ${isToday ? `<span class="inline-block w-1.5 h-1.5 rounded-full ${active ? 'bg-white' : 'bg-wpPink'}"></span>` : ''}
-            </div>
-            <div class="text-[10px] opacity-80 hidden sm:block">
-              ${isToday ? 'Bugün • ' : ''}${count > 0 ? `${count} Ders` : 'Ders Yok'}
-            </div>
+            <div class="text-xs sm:text-sm">${d.short}</div>
+            <div class="text-[10px] opacity-75 hidden sm:block">${isSunday ? 'Kapalı' : d.name}</div>
           </button>
         `;
       }).join('');
@@ -855,8 +539,6 @@
 
     function selectDay(dayId) {
       selectedDay = dayId;
-      const daySelect = document.getElementById('newSessionDay');
-      if (daySelect) daySelect.value = String(dayId);
       renderDayTabs();
       renderSessions();
       if (isAdminLoggedIn) renderAdminSessions();
@@ -865,48 +547,43 @@
     function renderSessions() {
       const container = document.getElementById('sessionsContainer');
       const lockedBanner = document.getElementById('lockedBanner');
-      const otherDayBanner = document.getElementById('otherDayBanner');
+      const openNow = isBookingOpen();
 
-      const todayId = getTurkeyDay();
-      const todayName = DAYS.find(d => d.id === todayId)?.name || '';
-      const isToday = selectedDay === todayId;
-      const timeOpen = isBookingTimeOpen();
-      const canBookToday = isToday && timeOpen;
-
-      document.getElementById('todayInfoBadge').innerHTML = `Bugün: <strong class="text-pink-300">${todayName}</strong>`;
-
-      const daySessions = state.sessions
-        .filter(s => s.day === selectedDay)
-        .sort((a, b) => a.time.localeCompare(b.time));
-
-      if (!daySessions.length) {
+      // Pazar günü ders yok
+      if (selectedDay === 0) {
         lockedBanner.classList.add('hidden');
-        otherDayBanner.classList.add('hidden');
         container.innerHTML = `
           <div class="rounded-3xl bg-wpCard border border-white/10 p-10 text-center space-y-3">
             <div class="inline-flex w-14 h-14 rounded-2xl bg-pink-500/10 border border-pink-500/25 items-center justify-center text-2xl">
               🌸
             </div>
-            <h3 class="font-display text-2xl font-bold text-white">Bu Gün İçin Ders Bulunmamaktadır</h3>
+            <h3 class="font-display text-2xl font-bold text-white">Pazar Günleri Ders Yapılmamaktadır</h3>
             <p class="text-sm text-zinc-400 max-w-md mx-auto">
-              ${selectedDay === 0 ? 'Pazar günleri salonumuzda ders yapılmamaktadır.' : 'Bu gün için henüz tanımlı pilates seansı yok.'}
+              Pazar günü salonumuzda pilates dersi bulunmamaktadır. Pazartesi–Cumartesi ve Cumartesi seansları için diğer gün sekmelerine geçebilirsin.
             </p>
           </div>
         `;
         return;
       }
 
-      if (!isToday) {
-        lockedBanner.classList.add('hidden');
-        otherDayBanner.classList.remove('hidden');
-        document.getElementById('otherDayTodayName').textContent = todayName;
-      } else if (!timeOpen) {
-        otherDayBanner.classList.add('hidden');
+      if (!openNow) {
         lockedBanner.classList.remove('hidden');
         document.getElementById('countdownText').textContent = getCountdownToNine();
       } else {
-        otherDayBanner.classList.add('hidden');
         lockedBanner.classList.add('hidden');
+      }
+
+      const daySessions = state.sessions
+        .filter(s => s.day === selectedDay)
+        .sort((a, b) => a.time.localeCompare(b.time));
+
+      if (!daySessions.length) {
+        container.innerHTML = `
+          <div class="rounded-3xl bg-wpCard border border-white/10 p-8 text-center text-zinc-400 text-sm">
+            Bu gün için tanımlı seans bulunmuyor.
+          </div>
+        `;
+        return;
       }
 
       const dayName = DAYS.find(d => d.id === selectedDay)?.name || '';
@@ -917,23 +594,7 @@
             const bookedCount = s.bookings.length;
             const remaining = Math.max(0, s.capacity - bookedCount);
             const isFull = bookedCount >= s.capacity;
-            const canBook = canBookToday && !isFull;
-
-            let badgeHtml = '';
-            let btnText = '';
-
-            if (isFull) {
-              badgeHtml = `<span class="px-3 py-1 rounded-full bg-rose-600/25 border border-rose-500/50 text-rose-300 text-xs font-extrabold tracking-wide">DOLDU</span>`;
-            } else if (!isToday) {
-              badgeHtml = `<span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-semibold">📅 ${dayName} Açılır</span>`;
-              btnText = `Sadece ${dayName} Günü Açılır`;
-            } else if (!timeOpen) {
-              badgeHtml = `<span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-semibold">🔒 09:00'da Açılır</span>`;
-              btnText = '09:00’da Açılacak';
-            } else {
-              badgeHtml = `<span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Açık</span>`;
-              btnText = 'Randevu Al';
-            }
+            const canBook = openNow && !isFull;
 
             return `
               <div class="relative rounded-2xl p-5 flex flex-col justify-between gap-5 border transition ${
@@ -946,7 +607,19 @@
                     <span class="px-3 py-1 rounded-lg bg-pink-500/15 border border-pink-500/30 text-pink-300 font-display font-bold text-sm">
                       ${s.time}
                     </span>
-                    ${badgeHtml}
+                    ${
+                      isFull
+                        ? `<span class="px-3 py-1 rounded-full bg-rose-600/25 border border-rose-500/50 text-rose-300 text-xs font-extrabold tracking-wide">
+                             DOLDU
+                           </span>`
+                        : !openNow
+                        ? `<span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-semibold">
+                             🔒 09:00'da Açılır
+                           </span>`
+                        : `<span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                             Açık
+                           </span>`
+                    }
                   </div>
 
                   <div>
@@ -980,7 +653,7 @@
                          ${!canBook ? 'disabled' : ''}
                          class="w-full py-3 rounded-xl pink-btn text-sm font-bold text-white shadow-neonSm cursor-pointer"
                        >
-                         ${btnText}
+                         ${openNow ? 'Randevu Al' : '09:00’da Açılacak'}
                        </button>`
                 }
               </div>
@@ -991,25 +664,16 @@
     }
 
     function openBookingModal(sessionId) {
-      const session = state.sessions.find(s => s.id === sessionId);
-      if (!session) return;
-
-      if (session.day !== getTurkeyDay()) {
-        showToast('Sadece bugünün dersleri için randevu alabilirsiniz.');
-        return;
-      }
-
-      if (!isBookingTimeOpen()) {
+      if (!isBookingOpen()) {
         showToast('Randevular saat 09:00’da açılmaktadır.');
         return;
       }
-
-      if (session.bookings.length >= session.capacity) {
+      const session = state.sessions.find(s => s.id === sessionId);
+      if (!session || session.bookings.length >= session.capacity) {
         showToast('Bu seansın kontenjanı doldu.');
         renderSessions();
         return;
       }
-
       activeBookingSessionId = sessionId;
       const dayName = DAYS.find(d => d.id === session.day)?.name || '';
       document.getElementById('modalSessionTitle').textContent = `${session.title} — ${session.time}`;
@@ -1030,22 +694,23 @@
       modal.classList.remove('flex');
     }
 
-    async function submitBooking(e) {
+    function normalizePhone(raw) {
+      return raw.replace(/\D/g, '');
+    }
+
+    function submitBooking(e) {
       e.preventDefault();
       const errEl = document.getElementById('bookingError');
-      const btn = document.getElementById('bookingSubmitBtn');
       errEl.classList.add('hidden');
 
-      if (supabaseClient) await refreshFromCloud();
-
-      const session = state.sessions.find(s => s.id === activeBookingSessionId);
-      if (!session) return;
-
-      if (!isDayBookable(session.day)) {
-        errEl.textContent = 'Randevular sadece ilgili gün saat 09:00’da açılmaktadır.';
+      if (!isBookingOpen()) {
+        errEl.textContent = 'Randevular saat 09:00’da açılmaktadır.';
         errEl.classList.remove('hidden');
         return;
       }
+
+      const session = state.sessions.find(s => s.id === activeBookingSessionId);
+      if (!session) return;
 
       if (session.bookings.length >= session.capacity) {
         errEl.textContent = 'Üzgünüz, bu seansın kontenjanı az önce doldu.';
@@ -1055,8 +720,7 @@
       }
 
       const name = document.getElementById('memberName').value.trim();
-      const phoneRaw = document.getElementById('memberPhone').value.trim();
-      const phoneClean = normalizePhone(phoneRaw);
+      const phoneClean = normalizePhone(document.getElementById('memberPhone').value);
 
       if (name.length < 2) {
         errEl.textContent = 'Lütfen geçerli bir Ad Soyad girin.';
@@ -1077,108 +741,34 @@
         return;
       }
 
-      const usedThisWeek = countWeeklyBookingsForMember(name, phoneRaw);
-      if (usedThisWeek >= WEEKLY_LIMIT) {
-        errEl.textContent = 'Haftada 2 pilates hakkınız vardır, bu haftaki haklarınızı kullanmışsınız.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      btn.disabled = true;
-      const nowParts = getTurkeyNowParts();
-      const createdClock = `${String(nowParts.hour).padStart(2, '0')}:${String(nowParts.minute).padStart(2, '0')}`;
-
-      const newBooking = {
+      session.bookings.push({
         id: 'bk-' + Date.now(),
-        session_id: session.id,
-        member_name: name,
-        member_phone: phoneRaw,
-        created_time: createdClock
-      };
-
-      const archiveRecord = {
-        id: newBooking.id,
-        sessionId: session.id,
-        sessionDay: session.day,
-        sessionTime: session.time,
-        sessionTitle: session.title,
         name,
-        phone: phoneRaw,
-        createdAt: createdClock,
-        dateKey: nowParts.dateKey
-      };
+        phone: document.getElementById('memberPhone').value.trim(),
+        createdAt: new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' })
+      });
 
-      if (supabaseClient) {
-        const { error } = await supabaseClient.from('wp_bookings').insert(newBooking);
-        btn.disabled = false;
-        if (error) {
-          errEl.textContent = 'Kayıt sırasında bir hata oluştu. Lütfen tekrar deneyin.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        state.archive.push(archiveRecord);
-        saveLocalFallback();
-        await refreshFromCloud();
-      } else {
-        session.bookings.push(archiveRecord);
-        state.archive.push(archiveRecord);
-        saveLocalFallback();
-        btn.disabled = false;
-        renderSessions();
-        if (isAdminLoggedIn) {
-          renderAdminSessions();
-          renderMonthlyArchive();
-        }
-      }
-
+      saveState();
       closeBookingModal();
+      renderSessions();
+      if (isAdminLoggedIn) renderAdminSessions();
       showToast(`${name}, ${session.time} pilates randevun oluşturuldu!`);
     }
 
+    // Yönetici Paneli
     function openAdminModal() {
       const modal = document.getElementById('adminModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.getElementById('newSessionDay').value = String(selectedDay);
-      document.getElementById('adminPassInput').value = '';
-      document.getElementById('adminPassError').classList.add('hidden');
       document.getElementById('adminLoginBox').classList.toggle('hidden', isAdminLoggedIn);
       document.getElementById('adminPanelContent').classList.toggle('hidden', !isAdminLoggedIn);
-
-      const monthPicker = document.getElementById('archiveMonthPicker');
-      if (monthPicker && !monthPicker.value) {
-        monthPicker.value = getTurkeyNowParts().monthKey;
-      }
-
-      if (isAdminLoggedIn) {
-        renderAdminSessions();
-        renderMonthlyArchive();
-      }
+      if (isAdminLoggedIn) renderAdminSessions();
     }
 
     function closeAdminModal() {
       const modal = document.getElementById('adminModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-    }
-
-    function switchAdminTab(tab) {
-      const isSchedule = tab === 'schedule';
-      document.getElementById('adminScheduleSection').classList.toggle('hidden', !isSchedule);
-      document.getElementById('adminArchiveSection').classList.toggle('hidden', isSchedule);
-
-      const schedBtn = document.getElementById('tabScheduleBtn');
-      const archBtn = document.getElementById('tabArchiveBtn');
-
-      if (isSchedule) {
-        schedBtn.className = 'pink-btn px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer';
-        archBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-wpSurface hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer';
-        renderAdminSessions();
-      } else {
-        archBtn.className = 'pink-btn px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer';
-        schedBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-wpSurface hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer';
-        renderMonthlyArchive();
-      }
     }
 
     function loginAdmin() {
@@ -1190,354 +780,63 @@
         document.getElementById('adminLoginBox').classList.add('hidden');
         document.getElementById('adminPanelContent').classList.remove('hidden');
         renderAdminSessions();
-        renderMonthlyArchive();
       } else {
         err.classList.remove('hidden');
       }
     }
 
-    async function addCustomSession(e) {
+    function addCustomSession(e) {
       e.preventDefault();
       const day = Number(document.getElementById('newSessionDay').value);
       const time = document.getElementById('newSessionTime').value;
       const title = document.getElementById('newSessionTitle').value.trim() || 'Pilates Seansı';
       const capacity = Math.max(1, Number(document.getElementById('newSessionCap').value) || 10);
-      const id = `custom-${day}-${time}-${Date.now()}`;
 
-      if (supabaseClient) {
-        const { error } = await supabaseClient.from('wp_sessions').insert({ id, day, time, title, capacity });
-        if (error) {
-          showToast('Ders eklenemedi. Supabase izinlerini kontrol edin.');
-          return;
-        }
-        selectedDay = day;
-        await refreshFromCloud();
-      } else {
-        state.sessions.push({ id, day, time, title, capacity, bookings: [] });
-        saveLocalFallback();
-        selectedDay = day;
-        renderAll();
-        renderAdminSessions();
-      }
-      showToast('Yeni ders programa eklendi.');
+      state.sessions.push({
+        id: `custom-${day}-${time}-${Date.now()}`,
+        day,
+        time,
+        title,
+        capacity,
+        bookings: []
+      });
+      saveState();
+      selectedDay = day;
+      renderDayTabs();
+      renderSessions();
+      renderAdminSessions();
+      showToast('Yeni seans eklendi.');
     }
 
-    async function updateSessionDetails(sessionId) {
+    function deleteSession(sessionId) {
+      state.sessions = state.sessions.filter(s => s.id !== sessionId);
+      saveState();
+      renderSessions();
+      renderAdminSessions();
+      showToast('Seans silindi.');
+    }
+
+    function removeBooking(sessionId, bookingId) {
       const session = state.sessions.find(s => s.id === sessionId);
       if (!session) return;
-
-      const timeVal = document.getElementById(`edit-time-${sessionId}`).value;
-      const titleVal = document.getElementById(`edit-title-${sessionId}`).value.trim() || 'Pilates Seansı';
-      const capVal = Math.max(1, Number(document.getElementById(`edit-cap-${sessionId}`).value) || session.capacity);
-
-      if (capVal < session.bookings.length) {
-        showToast(`Mevcut ${session.bookings.length} kayıt olduğu için kontenjan ${session.bookings.length}'den küçük olamaz.`);
-        return;
-      }
-
-      if (supabaseClient) {
-        const { error } = await supabaseClient
-          .from('wp_sessions')
-          .upsert({
-            id: sessionId,
-            day: session.day,
-            time: timeVal,
-            title: titleVal,
-            capacity: capVal
-          }, { onConflict: 'id' });
-
-        if (error) {
-          showToast('Güncelleme başarısız: ' + error.message);
-          return;
-        }
-        await refreshFromCloud();
-      } else {
-        session.time = timeVal;
-        session.title = titleVal;
-        session.capacity = capVal;
-        saveLocalFallback();
-        renderSessions();
-        renderAdminSessions();
-      }
-      showToast('Ders bilgileri güncellendi.');
-    }
-
-    async function deleteSession(sessionId) {
-      if (supabaseClient) {
-        const { error } = await supabaseClient.from('wp_sessions').delete().eq('id', sessionId);
-        if (error) {
-          showToast('Silme başarısız: ' + error.message);
-          return;
-        }
-        await refreshFromCloud();
-      } else {
-        state.sessions = state.sessions.filter(s => s.id !== sessionId);
-        saveLocalFallback();
-        renderAll();
-        renderAdminSessions();
-      }
-      showToast('Ders silindi.');
-    }
-
-    async function removeBooking(sessionId, bookingId) {
-      if (supabaseClient) {
-        await supabaseClient.from('wp_bookings').delete().eq('id', bookingId);
-        await refreshFromCloud();
-      } else {
-        const session = state.sessions.find(s => s.id === sessionId);
-        if (!session) return;
-        session.bookings = session.bookings.filter(b => b.id !== bookingId);
-        saveLocalFallback();
-        renderSessions();
-        renderAdminSessions();
-      }
+      session.bookings = session.bookings.filter(b => b.id !== bookingId);
+      saveState();
+      renderSessions();
+      renderAdminSessions();
       showToast('Üye kaydı iptal edildi.');
     }
 
-    async function resetDefaultSchedule() {
-      if (supabaseClient) {
-        await supabaseClient.from('wp_bookings').delete().neq('id', '');
-        await supabaseClient.from('wp_sessions').delete().neq('id', '');
-        await seedDefaultSessionsToSupabase();
-        await refreshFromCloud();
-      } else {
-        state.sessions = buildInitialSessions();
-        saveLocalFallback();
-        renderAll();
-        renderAdminSessions();
-      }
-      showToast('Haftalık program varsayılan derslere sıfırlandı.');
-    }
-
-    function getArchiveRecordsForMonth(monthKey) {
-      const todayKey = getTurkeyNowParts().dateKey;
-      const combined = [...state.archive];
-
-      state.sessions.forEach(s => {
-        (s.bookings || []).forEach(b => {
-          combined.push({
-            id: b.id,
-            sessionId: s.id,
-            sessionDay: s.day,
-            sessionTime: s.time,
-            sessionTitle: s.title,
-            name: b.name,
-            phone: b.phone,
-            createdAt: b.createdAt,
-            dateKey: b.dateKey || todayKey
-          });
-        });
-      });
-
-      const uniqueById = {};
-      combined.forEach(r => {
-        if (!r || !r.id) return;
-        if ((r.dateKey || todayKey).startsWith(monthKey)) {
-          uniqueById[r.id] = {
-            ...r,
-            dateKey: r.dateKey || todayKey
-          };
-        }
-      });
-
-      return Object.values(uniqueById).sort((a, b) => {
-        if (a.dateKey !== b.dateKey) return a.dateKey.localeCompare(b.dateKey);
-        return String(a.sessionTime || '').localeCompare(String(b.sessionTime || ''));
-      });
-    }
-
-    function formatMonthTitleTR(monthKey) {
-      const months = {
-        '01': 'OCAK',
-        '02': 'ŞUBAT',
-        '03': 'MART',
-        '04': 'NİSAN',
-        '05': 'MAYIS',
-        '06': 'HAZİRAN',
-        '07': 'TEMMUZ',
-        '08': 'AĞUSTOS',
-        '09': 'EYLÜL',
-        '10': 'EKİM',
-        '11': 'KASIM',
-        '12': 'ARALIK'
-      };
-      const [year, month] = String(monthKey || '').split('-');
-      const mName = months[month] || monthKey;
-      return `${mName} AYI KATILANLAR${year ? ` (${year})` : ''}`;
-    }
-
-    function formatDateTR(dateKey) {
-      const [y, m, d] = String(dateKey || '').split('-');
-      if (!y || !m || !d) return dateKey;
-      const dt = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d)));
-      const dayName = new Intl.DateTimeFormat('tr-TR', {
-        timeZone: 'Europe/Istanbul',
-        weekday: 'long'
-      }).format(dt);
-      return `${d}.${m}.${y} (${dayName})`;
-    }
-
-    function renderMonthlyArchive() {
-      const picker = document.getElementById('archiveMonthPicker');
-      const monthKey = picker?.value || getTurkeyNowParts().monthKey;
-      const container = document.getElementById('monthlyArchiveContent');
-      if (!container) return;
-
-      const records = getArchiveRecordsForMonth(monthKey);
-      const titleText = formatMonthTitleTR(monthKey);
-
-      if (!records.length) {
-        container.innerHTML = `
-          <div class="rounded-2xl bg-wpSurface border border-white/10 p-6 text-center space-y-1">
-            <div class="text-sm font-bold text-white">${escapeHtml(titleText)}</div>
-            <p class="text-xs text-zinc-400">Seçilen ay için henüz kayıtlı randevu bulunmamaktadır.</p>
-          </div>
-        `;
-        return;
-      }
-
-      const groupedByDate = {};
-      records.forEach(r => {
-        if (!groupedByDate[r.dateKey]) groupedByDate[r.dateKey] = [];
-        groupedByDate[r.dateKey].push(r);
-      });
-
-      const dateKeys = Object.keys(groupedByDate).sort();
-
-      container.innerHTML = `
-        <div class="rounded-2xl bg-wpSurface border border-pink-500/25 p-4 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="text-xs uppercase tracking-wider text-pink-300 font-bold">Arşiv Rapor Başlığı</div>
-            <div class="font-display text-lg font-extrabold text-white">${escapeHtml(titleText)}</div>
-          </div>
-          <div class="text-xs text-zinc-300">
-            Toplam Kayıt: <strong class="text-pink-300">${records.length} Kişi</strong> • Aktif Gün: <strong class="text-white">${dateKeys.length} Gün</strong>
-          </div>
-        </div>
-        ${dateKeys.map(dk => {
-          const dayItems = groupedByDate[dk];
-          return `
-            <div class="rounded-2xl bg-wpSurface border border-white/10 p-4 space-y-2.5">
-              <div class="flex items-center justify-between border-b border-white/10 pb-2">
-                <span class="text-xs sm:text-sm font-bold text-white">${escapeHtml(formatDateTR(dk))}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-300 text-xs font-bold">
-                  ${dayItems.length} Kişi
-                </span>
-              </div>
-              <div class="divide-y divide-white/10">
-                ${dayItems.map((item, idx) => `
-                  <div class="py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div>
-                      <span class="text-pink-300 font-bold mr-1.5">${idx + 1}.</span>
-                      <span class="text-white font-semibold">${escapeHtml(item.name)}</span>
-                      <span class="text-zinc-400 ml-2">${escapeHtml(item.phone)}</span>
-                    </div>
-                    <div class="text-zinc-400">
-                      Seans: <strong class="text-zinc-200">${escapeHtml(item.sessionTime || '-')}</strong>
-                      <span class="ml-2 text-zinc-500">(Kayıt: ${escapeHtml(item.createdAt || '-')})</span>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        }).join('')}
-      `;
-    }
-
-    function downloadArchivePDF() {
-      const picker = document.getElementById('archiveMonthPicker');
-      const monthKey = picker?.value || getTurkeyNowParts().monthKey;
-      const records = getArchiveRecordsForMonth(monthKey);
-      const titleText = formatMonthTitleTR(monthKey);
-
-      const groupedByDate = {};
-      records.forEach(r => {
-        if (!groupedByDate[r.dateKey]) groupedByDate[r.dateKey] = [];
-        groupedByDate[r.dateKey].push(r);
-      });
-
-      const dateKeys = Object.keys(groupedByDate).sort();
-
-      const daysHtml = dateKeys.length
-        ? dateKeys.map(dk => {
-            const list = groupedByDate[dk];
-            return `
-              <div class="day-card">
-                <div class="day-header">
-                  <span>${escapeHtml(formatDateTR(dk))}</span>
-                  <strong>Toplam: ${list.length} Kişi</strong>
-                </div>
-                <table>
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Ad Soyad</th>
-                      <th>Telefon</th>
-                      <th>Seans Saati</th>
-                      <th>Kayıt Saati</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${list.map((it, i) => `
-                      <tr>
-                        <td>${i + 1}</td>
-                        <td>${escapeHtml(it.name)}</td>
-                        <td>${escapeHtml(it.phone)}</td>
-                        <td>${escapeHtml(it.sessionTime || '-')}</td>
-                        <td>${escapeHtml(it.createdAt || '-')}</td>
-                      </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
-              </div>
-            `;
-          }).join('')
-        : `<p class="empty">Seçilen ay için kayıtlı katılım bulunmamaktadır.</p>`;
-
-      const printWin = window.open('', '_blank', 'width=900,height=700');
-      if (!printWin) {
-        showToast('PDF penceresi açılamadı. Tarayıcı pop-up engelleyicisini kontrol edin.');
-        return;
-      }
-
-      printWin.document.write(`
-        <!DOCTYPE html>
-        <html lang="tr">
-        <head>
-          <meta charset="UTF-8" />
-          <title>${escapeHtml(titleText)}</title>
-          <style>
-            body { font-family: Arial, sans-serif; color: #111827; padding: 28px; }
-            h1 { margin: 0 0 6px 0; font-size: 22px; color: #9D174D; text-transform: uppercase; }
-            .sub { font-size: 12px; color: #4B5563; margin-bottom: 20px; }
-            .day-card { border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; page-break-inside: avoid; }
-            .day-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #F3F4F6; }
-            table { width: 100%; border-collapse: collapse; font-size: 12px; }
-            th, td { border: 1px solid #E5E7EB; padding: 6px 8px; text-align: left; }
-            th { background: #FDF2F8; color: #831843; }
-            .empty { font-size: 13px; color: #6B7280; }
-            @media print { body { padding: 10px; } }
-          </style>
-        </head>
-        <body>
-          <h1>${escapeHtml(titleText)}</h1>
-          <div class="sub">WOMEN POWER Kadınlara Özel Spor & Pilates Stüdyosu • Toplam Katılım: ${records.length} Kişi</div>
-          ${daysHtml}
-          <script>
-            window.onload = function () {
-              window.print();
-            };
-          <\/script>
-        </body>
-        </html>
-      `);
-      printWin.document.close();
+    function resetDefaultSchedule() {
+      state.sessions = buildInitialSessions();
+      saveState();
+      renderSessions();
+      renderAdminSessions();
+      showToast('Haftalık program varsayılan saatlere döndürüldü.');
     }
 
     function renderAdminSessions() {
       const dayName = DAYS.find(d => d.id === selectedDay)?.name || '';
-      document.getElementById('adminSelectedDayLabel').textContent = `${dayName} • Toplam Ders: ${state.sessions.filter(s => s.day === selectedDay).length}`;
+      document.getElementById('adminSelectedDayLabel').textContent = dayName;
       const listEl = document.getElementById('adminSessionsList');
 
       const daySessions = state.sessions
@@ -1545,47 +844,22 @@
         .sort((a, b) => a.time.localeCompare(b.time));
 
       if (!daySessions.length) {
-        listEl.innerHTML = `<div class="text-sm text-zinc-400 bg-wpSurface p-4 rounded-xl">Bu gün için ders bulunmuyor. Yukarıdan ders ekleyebilirsin.</div>`;
+        listEl.innerHTML = `<div class="text-sm text-zinc-400 bg-wpSurface p-4 rounded-xl">Bu gün için seans yok.</div>`;
         return;
       }
 
       listEl.innerHTML = daySessions.map(s => `
         <div class="bg-wpSurface border border-white/10 rounded-2xl p-4 space-y-3">
-          <div class="grid sm:grid-cols-12 gap-2 items-center">
-            <input
-              id="edit-time-${s.id}"
-              type="time"
-              value="${s.time}"
-              class="sm:col-span-2 rounded-lg bg-wpBlack border border-white/15 px-2.5 py-2 text-xs text-white"
-            />
-            <input
-              id="edit-title-${s.id}"
-              type="text"
-              value="${escapeHtml(s.title)}"
-              class="sm:col-span-4 rounded-lg bg-wpBlack border border-white/15 px-3 py-2 text-xs text-white"
-            />
-            <div class="sm:col-span-2 flex items-center gap-1">
-              <span class="text-[11px] text-zinc-400">Kont:</span>
-              <input
-                id="edit-cap-${s.id}"
-                type="number"
-                min="1"
-                max="50"
-                value="${s.capacity}"
-                class="w-full rounded-lg bg-wpBlack border border-white/15 px-2 py-2 text-xs text-white"
-              />
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-display font-bold text-pink-300">${s.time}</span>
+              <span class="font-bold text-white ml-2">${escapeHtml(s.title)}</span>
+              <span class="text-xs text-zinc-400 ml-2">(${s.bookings.length}/${s.capacity} dolu)</span>
             </div>
-            <div class="sm:col-span-4 flex items-center justify-end gap-2">
-              <span class="text-[11px] text-pink-300 font-semibold mr-auto">${s.bookings.length}/${s.capacity} dolu</span>
-              <button onclick="updateSessionDetails('${s.id}')" class="px-3 py-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 border border-pink-500/40 text-pink-200 text-xs font-semibold cursor-pointer">
-                Kaydet
-              </button>
-              <button onclick="deleteSession('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-semibold cursor-pointer">
-                Sil
-              </button>
-            </div>
+            <button onclick="deleteSession('${s.id}')" class="text-xs text-rose-400 hover:text-rose-300 font-semibold cursor-pointer">
+              Seansı Sil
+            </button>
           </div>
-
           ${
             s.bookings.length
               ? `<div class="divide-y divide-white/10 border-t border-white/10 pt-2">
@@ -1610,36 +884,26 @@
 
     function updateClockAndStatus() {
       const { formattedClock } = getTurkeyNowParts();
-      const clockEl = document.getElementById('trClock');
-      if (clockEl) clockEl.textContent = formattedClock;
+      document.getElementById('trClock').textContent = formattedClock;
 
-      const openNow = isBookingTimeOpen();
+      const openNow = isBookingOpen();
       const pill = document.getElementById('bookingStatusPill');
       const simBtn = document.getElementById('simBtn');
-      const dbBadge = document.getElementById('dbBadge');
 
-      if (dbBadge) {
-        if (supabaseClient) {
-          dbBadge.textContent = 'Supabase Canlı';
-          dbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        } else {
-          dbBadge.textContent = 'Yerel Mod';
-          dbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-800 text-zinc-300 border border-white/10';
-        }
+      if (openNow) {
+        pill.textContent = 'Randevular Açık';
+        pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      } else {
+        pill.textContent = '09:00 Bekleniyor (Kilitli)';
+        pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30';
       }
 
-      if (pill) {
-        if (openNow) {
-          pill.textContent = 'Bugünün Randevuları Açık';
-          pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-        } else {
-          pill.textContent = '09:00 Bekleniyor (Kilitli)';
-          pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30';
-        }
-      }
-
-      if (simBtn) {
+      if (state.simulationMode === 'auto') {
         simBtn.textContent = 'Simülasyon: Otomatik';
+      } else if (state.simulationMode === 'open') {
+        simBtn.textContent = 'Simülasyon: Zorla Açık';
+      } else {
+        simBtn.textContent = 'Simülasyon: Zorla Kilitli';
       }
 
       const countdownEl = document.getElementById('countdownText');
@@ -1663,16 +927,12 @@
     }
 
     document.getElementById('yearNow').textContent = new Date().getFullYear();
-    state.sessions = loadLocalFallback();
-    state.archive = loadLocalArchive();
     renderAll();
-    refreshFromCloud();
-    setupRealtime();
 
     setInterval(() => {
-      const prevOpen = isBookingTimeOpen();
+      const prevOpen = isBookingOpen();
       updateClockAndStatus();
-      if (prevOpen !== isBookingTimeOpen()) {
+      if (prevOpen !== isBookingOpen()) {
         renderSessions();
       }
     }, 1000);
