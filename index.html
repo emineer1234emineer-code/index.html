@@ -601,7 +601,7 @@
 
     const DEFAULT_ZUMBA_ANNOUNCEMENT = {
       enabled: true,
-      days: [3, 5], // Çarşamba ve Cuma
+      days: [3, 5],
       time: '18:00',
       note: 'Düzenli haftalık duyuru • Gün ve saat değişiklikleri müdür panelinden güncellenir.'
     };
@@ -924,6 +924,21 @@
       return map[trDateStr] ?? now.getDay();
     }
 
+    // Bugünün seçili gününde ders saatinin geçip geçmediğini kontrol eder (HH:MM)
+    function isSessionPassedToday(session) {
+      if (!session || session.day !== getTurkeyDay()) return false;
+      const parts = String(session.time || '').split(':');
+      if (parts.length < 2) return false;
+      const sHour = Number(parts[0]);
+      const sMin = Number(parts[1]);
+      if (Number.isNaN(sHour) || Number.isNaN(sMin)) return false;
+
+      const now = getTurkeyNowParts();
+      const nowMinutes = now.hour * 60 + now.minute;
+      const sessionMinutes = sHour * 60 + sMin;
+      return nowMinutes >= sessionMinutes;
+    }
+
     function getCurrentMondayToSundayStartKey() {
       const nowParts = getTurkeyNowParts();
       const [y, m, d] = nowParts.dateKey.split('-').map(Number);
@@ -1121,12 +1136,16 @@
             const bookedCount = s.bookings.length;
             const remaining = Math.max(0, s.capacity - bookedCount);
             const isFull = bookedCount >= s.capacity;
-            const canBook = canBookToday && !isFull;
+            const isPassed = isSessionPassedToday(s);
+            const canBook = canBookToday && !isFull && !isPassed;
 
             let badgeHtml = '';
             let btnText = '';
 
-            if (isFull) {
+            if (isPassed) {
+              badgeHtml = `<span class="px-3 py-1 rounded-full bg-zinc-800/90 border border-white/15 text-zinc-400 text-xs font-semibold">Saat Geçti</span>`;
+              btnText = 'Randevu Kapandı';
+            } else if (isFull) {
               badgeHtml = `<span class="px-3 py-1 rounded-full bg-rose-600/25 border border-rose-500/50 text-rose-300 text-xs font-extrabold tracking-wide">DOLDU</span>`;
             } else if (!isToday) {
               badgeHtml = `<span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-semibold">📅 ${dayName} Açılır</span>`;
@@ -1141,9 +1160,11 @@
 
             return `
               <div class="relative rounded-2xl p-5 flex flex-col justify-between gap-5 border transition ${
-                isFull
-                  ? 'bg-[#131115] border-rose-500/35 opacity-90'
-                  : 'bg-wpCard border-white/10 hover:border-pink-500/45'
+                isPassed
+                  ? 'bg-[#101014] border-white/10 opacity-60'
+                  : isFull
+                    ? 'bg-[#131115] border-rose-500/35 opacity-90'
+                    : 'bg-wpCard border-white/10 hover:border-pink-500/45'
               }">
                 <div class="space-y-3">
                   <div class="flex items-center justify-between gap-2">
@@ -1161,13 +1182,13 @@
                   <div class="pt-1">
                     <div class="flex items-center justify-between text-xs mb-1.5">
                       <span class="text-zinc-400">Kontenjan Durumu</span>
-                      <span class="font-bold ${isFull ? 'text-rose-400' : 'text-pink-300'}">
+                      <span class="font-bold ${isPassed ? 'text-zinc-400' : isFull ? 'text-rose-400' : 'text-pink-300'}">
                         ${isFull ? `0 / ${s.capacity} Yer Kaldı` : `${remaining} / ${s.capacity} Yer Müsait`}
                       </span>
                     </div>
                     <div class="w-full h-2 rounded-full bg-wpSurface overflow-hidden">
                       <div
-                        class="h-full transition-all duration-300 ${isFull ? 'bg-rose-500' : 'bg-wpPink'}"
+                        class="h-full transition-all duration-300 ${isPassed ? 'bg-zinc-600' : isFull ? 'bg-rose-500' : 'bg-wpPink'}"
                         style="width: ${Math.min(100, (bookedCount / s.capacity) * 100)}%"
                       ></div>
                     </div>
@@ -1175,7 +1196,7 @@
                 </div>
 
                 ${
-                  isFull
+                  isFull && !isPassed
                     ? `<div class="w-full py-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-center text-xs font-extrabold uppercase tracking-wider text-rose-300">
                          Kontenjan Doldu
                        </div>`
@@ -1205,6 +1226,12 @@
 
       if (!isBookingTimeOpen()) {
         showToast('Randevular saat 09:00’da açılmaktadır.');
+        return;
+      }
+
+      if (isSessionPassedToday(session)) {
+        showToast('Bu dersin saati geçtiği için randevu kapanmıştır.');
+        renderSessions();
         return;
       }
 
@@ -1248,6 +1275,13 @@
       if (!isDayBookable(session.day)) {
         errEl.textContent = 'Randevular sadece ilgili gün saat 09:00’da açılmaktadır.';
         errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (isSessionPassedToday(session)) {
+        errEl.textContent = 'Bu dersin saati geçtiği için randevu kapanmıştır.';
+        errEl.classList.remove('hidden');
+        renderSessions();
         return;
       }
 
@@ -1883,10 +1917,15 @@
     refreshFromCloud();
     setupRealtime();
 
+    // Her 15 saniyede bir Çarşamba/bugün ders saatlerinin geçip geçmediğini tazele
+    let lastMinuteKey = '';
     setInterval(() => {
+      const now = getTurkeyNowParts();
+      const minuteKey = `${now.dateKey}-${now.hour}:${now.minute}`;
       const prevOpen = isBookingTimeOpen();
       updateClockAndStatus();
-      if (prevOpen !== isBookingTimeOpen()) {
+      if (prevOpen !== isBookingTimeOpen() || minuteKey !== lastMinuteKey) {
+        lastMinuteKey = minuteKey;
         renderSessions();
       }
     }, 1000);
