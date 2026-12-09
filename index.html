@@ -62,8 +62,8 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-wpPink selection:text-white">
 
-  <!-- Üst Bilgilendirme / Test Barı -->
-  <div class="bg-[#14070E] border-b border-pink-500/20 px-4 py-2 text-xs">
+  <!-- Üst Bilgilendirme / Test Barı (Üyeler için gizlendi) -->
+  <div id="topTestBar" class="hidden bg-[#14070E] border-b border-pink-500/20 px-4 py-2 text-xs">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-pink-200/90">
         <span class="inline-block w-2 h-2 rounded-full bg-wpPink animate-pulse"></span>
@@ -537,7 +537,7 @@
     let state = {
       sessions: [],
       archive: [],
-      simulationMode: localStorage.getItem('wp_sim_mode') || 'auto'
+      simulationMode: 'auto'
     };
     let selectedDay = getTurkeyDay();
     let activeBookingSessionId = null;
@@ -546,7 +546,7 @@
     function saveLocalFallback() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         sessions: state.sessions,
-        simulationMode: state.simulationMode
+        simulationMode: 'auto'
       }));
       localStorage.setItem(ARCHIVE_KEY, JSON.stringify(state.archive));
     }
@@ -775,8 +775,6 @@
     }
 
     function isBookingTimeOpen() {
-      if (state.simulationMode === 'open') return true;
-      if (state.simulationMode === 'locked') return false;
       const { hour } = getTurkeyNowParts();
       return hour >= 9;
     }
@@ -807,10 +805,7 @@
     }
 
     function toggleSimulation() {
-      const order = ['auto', 'open', 'locked'];
-      const next = order[(order.indexOf(state.simulationMode) + 1) % order.length];
-      state.simulationMode = next;
-      localStorage.setItem('wp_sim_mode', next);
+      state.simulationMode = 'auto';
       renderAll();
     }
 
@@ -1615,35 +1610,36 @@
 
     function updateClockAndStatus() {
       const { formattedClock } = getTurkeyNowParts();
-      document.getElementById('trClock').textContent = formattedClock;
+      const clockEl = document.getElementById('trClock');
+      if (clockEl) clockEl.textContent = formattedClock;
 
       const openNow = isBookingTimeOpen();
       const pill = document.getElementById('bookingStatusPill');
       const simBtn = document.getElementById('simBtn');
       const dbBadge = document.getElementById('dbBadge');
 
-      if (supabaseClient) {
-        dbBadge.textContent = 'Supabase Canlı';
-        dbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-      } else {
-        dbBadge.textContent = 'Yerel Mod';
-        dbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-800 text-zinc-300 border border-white/10';
+      if (dbBadge) {
+        if (supabaseClient) {
+          dbBadge.textContent = 'Supabase Canlı';
+          dbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        } else {
+          dbBadge.textContent = 'Yerel Mod';
+          dbBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-800 text-zinc-300 border border-white/10';
+        }
       }
 
-      if (openNow) {
-        pill.textContent = 'Bugünün Randevuları Açık';
-        pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-      } else {
-        pill.textContent = '09:00 Bekleniyor (Kilitli)';
-        pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+      if (pill) {
+        if (openNow) {
+          pill.textContent = 'Bugünün Randevuları Açık';
+          pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        } else {
+          pill.textContent = '09:00 Bekleniyor (Kilitli)';
+          pill.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        }
       }
 
-      if (state.simulationMode === 'auto') {
+      if (simBtn) {
         simBtn.textContent = 'Simülasyon: Otomatik';
-      } else if (state.simulationMode === 'open') {
-        simBtn.textContent = 'Simülasyon: Zorla Açık';
-      } else {
-        simBtn.textContent = 'Simülasyon: Zorla Kilitli';
       }
 
       const countdownEl = document.getElementById('countdownText');
