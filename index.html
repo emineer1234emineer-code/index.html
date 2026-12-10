@@ -170,7 +170,7 @@
             </li>
             <li class="flex items-start gap-3">
               <span class="text-wpPink font-bold">03.</span>
-              <span><strong class="text-pink-300">Son 2 saat kala iptal edilen randevular</strong>, başkalarının randevu almasına engel olduğunuz için yine de <strong class="text-white">hakkınızdan düşülecektir.</strong></span>
+              <span><strong class="text-pink-300">Son 3 saat kala iptal edilen randevular</strong>, başkalarının randevu almasına engel olduğunuz için yine de <strong class="text-white">hakkınızdan düşülecektir.</strong></span>
             </li>
           </ul>
         </div>
@@ -224,7 +224,7 @@
     <div class="rounded-2xl bg-wpCard border border-pink-500/25 px-5 py-3.5 flex items-center gap-3 text-xs sm:text-sm text-zinc-300">
       <span class="text-wpPink text-base shrink-0">⚠️</span>
       <p>
-        <strong class="text-white">Önemli Hatırlatma:</strong> Her üyenin Pazartesi–Pazar haftasında <strong class="text-white">2 pilates hakkı</strong> vardır. Son 2 saat kala iptal edilen randevular, başkalarının randevu almasına engel olduğunuz için yine de <strong class="text-pink-300">hakkınızdan düşülecektir.</strong>
+        <strong class="text-white">Önemli Hatırlatma:</strong> Her üyenin Pazartesi–Pazar haftasında <strong class="text-white">2 pilates hakkı</strong> vardır. Son 3 saat kala iptal edilen randevular, başkalarının randevu almasına engel olduğunuz için yine de <strong class="text-pink-300">hakkınızdan düşülecektir.</strong>
       </p>
     </div>
 
@@ -281,7 +281,7 @@
         <div class="text-wpPink font-bold text-sm">02 / GÜNLÜK RANDEVU DÜZENİ</div>
         <h3 class="font-display text-lg font-bold text-white">Adil Katılım Sistemi</h3>
         <p class="text-sm text-zinc-400">
-          Haftada 2 ders hakkı, günlük 09:00 açılış ve son 2 saat iptal kuralı ile herkes için eşit katılım.
+          Haftada 2 ders hakkı, günlük 09:00 açılış ve son 3 saat iptal kuralı ile herkes için eşit katılım.
         </p>
       </div>
       <div class="bg-wpCard border border-white/10 rounded-2xl p-6 space-y-3">
@@ -340,10 +340,20 @@
             class="w-full rounded-xl bg-wpSurface border border-white/15 focus:border-wpPink focus:outline-none px-4 py-3 text-sm text-white placeholder:text-zinc-500"
           />
         </div>
+        <div id="memberPassFieldBox">
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Üye Şifresi</label>
+          <input
+            id="memberAccessPass"
+            type="password"
+            required
+            placeholder="Üyelere özel şifre"
+            class="w-full rounded-xl bg-wpSurface border border-white/15 focus:border-wpPink focus:outline-none px-4 py-3 text-sm text-white placeholder:text-zinc-500"
+          />
+        </div>
 
         <div class="rounded-xl bg-pink-950/40 border border-pink-500/30 p-3 text-[11px] text-pink-200 leading-relaxed space-y-1">
           <div>• Pazartesi–Pazar haftasında en fazla <strong>2 pilates hakkı</strong> kullanılabilir.</div>
-          <div>• ⚠️ Son 2 saat kala iptal edilen randevular, başkalarının randevu almasına engel olduğunuz için yine de hakkınızdan düşülecektir.</div>
+          <div>• ⚠️ Son 3 saat kala iptal edilen randevular, başkalarının randevu almasına engel olduğunuz için yine de hakkınızdan düşülecektir.</div>
         </div>
 
         <div id="bookingError" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-500/30 rounded-xl px-3.5 py-2.5"></div>
@@ -384,7 +394,7 @@
       <!-- Giriş Ekranı -->
       <div id="adminLoginBox" class="space-y-4 py-4">
         <p class="text-sm text-zinc-300">
-          Günlere ders eklemek, saat/kontenjan değiştirmek, üye kayıtlarını yönetmek, Zumba duyurusunu ayarlamak veya aylık katılım arşivini incelemek için yönetici şifresini girin.
+          Günlere ders eklemek, saat/kontenjan değiştirmek, üye kayıtlarını yönetmek, üye giriş şifresini veya Zumba duyurusunu ayarlamak ve aylık katılım arşivini incelemek için yönetici şifresini girin.
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <input
@@ -406,6 +416,9 @@
         <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
           <button id="tabScheduleBtn" onclick="switchAdminTab('schedule')" class="pink-btn px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">
             Günlük Ders & Kayıt Yönetimi
+          </button>
+          <button id="tabMembersBtn" onclick="switchAdminTab('members')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-wpSurface hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer">
+            Üye Giriş Şifresi & Kayıtlı Üyeler (<span id="adminMemberCountBadge">0</span>)
           </button>
           <button id="tabAnnouncementBtn" onclick="switchAdminTab('announcement')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-wpSurface hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer">
             Kalıcı Zumba Duyurusu
@@ -467,7 +480,97 @@
           </div>
         </div>
 
-        <!-- 2. Sekme: Kalıcı Zumba Duyurusu -->
+        <!-- 2. Sekme: Üye Giriş Şifresi & Kayıtlı Üyeler -->
+        <div id="adminMembersSection" class="hidden space-y-5">
+          <div class="bg-wpSurface/80 border border-pink-500/25 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-pink-300">Müşterilere Verilecek Randevu Giriş Şifresi</h4>
+                <p class="text-xs text-zinc-400">
+                  Randevu almak isteyenler bu şifreyi girmek zorundadır. Varsayılan şifre: <code class="text-pink-300">WOMENPOWER2026.</code>
+                </p>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-white cursor-pointer">
+                <input id="accessPassRequiredInput" type="checkbox" checked onchange="toggleAccessPassRequired(this.checked)" class="accent-[#FF2E93] w-4 h-4 cursor-pointer" />
+                <span>Üye Şifresi Zorunlu</span>
+              </label>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="memberAccessPassSettingInput"
+                type="text"
+                value="WOMENPOWER2026."
+                class="flex-1 rounded-xl bg-wpBlack border border-white/15 px-3.5 py-2 text-sm text-white"
+              />
+              <button type="button" onclick="saveMemberAccessPass()" class="pink-btn px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">
+                Şifreyi Kaydet
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-wpSurface/80 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-pink-300">Kayıtlı Üye Telefon Doğrulaması</h4>
+              <p class="text-xs text-zinc-400">
+                Aktifken ve liste boş değilken telefon numarasını da kayıtlı üye listesiyle kontrol eder.
+              </p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-white cursor-pointer">
+              <input id="memberVerificationEnabledInput" type="checkbox" onchange="toggleMemberVerification(this.checked)" class="accent-[#FF2E93] w-4 h-4 cursor-pointer" />
+              <span>Telefon Listesi Kontrolü</span>
+            </label>
+          </div>
+
+          <form onsubmit="addSingleMember(event)" class="bg-wpSurface/80 border border-white/10 rounded-2xl p-4 space-y-3">
+            <h4 class="text-sm font-bold text-white">Tek Üye Ekle</h4>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <input
+                id="newMemberName"
+                type="text"
+                required
+                placeholder="Üye Ad Soyad"
+                class="rounded-xl bg-wpBlack border border-white/15 px-3.5 py-2.5 text-sm text-white"
+              />
+              <input
+                id="newMemberPhone"
+                type="tel"
+                required
+                placeholder="Telefon (05XX XXX XX XX)"
+                class="rounded-xl bg-wpBlack border border-white/15 px-3.5 py-2.5 text-sm text-white"
+              />
+              <button type="submit" class="pink-btn px-5 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">
+                + Üyeyi Listeye Ekle
+              </button>
+            </div>
+          </form>
+
+          <div class="bg-wpSurface/80 border border-white/10 rounded-2xl p-4 space-y-3">
+            <div class="space-y-1">
+              <h4 class="text-sm font-bold text-white">Toplu Üye Aktarımı (Her Satıra: Ad Soyad, Telefon)</h4>
+              <p class="text-xs text-zinc-400">
+                Örnek satır: <code class="text-pink-300">Zeynep Kaya, 0532 111 22 33</code>
+              </p>
+            </div>
+            <textarea
+              id="bulkMembersTextarea"
+              rows="3"
+              placeholder="Zeynep Kaya, 0532 111 22 33&#10;Merve Demir, 0544 222 33 44"
+              class="w-full rounded-xl bg-wpBlack border border-white/15 p-3 text-xs text-white focus:border-wpPink focus:outline-none"
+            ></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="importBulkMembers()" class="pink-btn px-5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">
+                Toplu Üyeleri Kaydet
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <h4 class="text-sm font-bold text-white">Onaylı Üye Listesi</h4>
+            <div id="adminMembersList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- 3. Sekme: Kalıcı Zumba Duyurusu -->
         <div id="adminAnnouncementSection" class="hidden space-y-4">
           <div class="bg-wpSurface/80 border border-white/10 rounded-2xl p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -532,13 +635,13 @@
           </div>
         </div>
 
-        <!-- 3. Sekme: Aylık Katılım Arşivi & PDF -->
+        <!-- 4. Sekme: Aylık Katılım Arşivi & PDF -->
         <div id="adminArchiveSection" class="hidden space-y-4">
           <div class="bg-wpSurface/80 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-1">
               <h4 class="text-sm font-bold text-pink-300">Aylık Katılım Arşivi (Günlük Otomatik Güncellenir)</h4>
               <p class="text-xs text-zinc-400">
-                Seçilen ay için hangi gün, hangi saatte, kaç kişi ve kimlerin randevu aldığı günlük olarak listelenir.
+                Son 3 saat kala iptal edilen kayıtlar <span class="text-rose-400 font-semibold">kırmızı</span> ve <span class="text-rose-400 font-semibold">(Son 3 Saat İptal)</span> notuyla görünür; 3 saat öncesinde iptal edilenler arşive düşmez.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
@@ -606,9 +709,15 @@
       note: 'Düzenli haftalık duyuru • Gün ve saat değişiklikleri müdür panelinden güncellenir.'
     };
 
+    const DEFAULT_MEMBER_ACCESS_PASS = 'WOMENPOWER2026.';
+
     const STORAGE_KEY = 'wp_pilates_state_v3';
     const ARCHIVE_KEY = 'wp_monthly_archive_v1';
     const ZUMBA_KEY = 'wp_zumba_announcement_v1';
+    const MEMBERS_KEY = 'wp_registered_members_v1';
+    const MEMBER_VERIFY_KEY = 'wp_member_verification_enabled_v1';
+    const ACCESS_PASS_KEY = 'wp_member_access_pass_v1';
+    const ACCESS_PASS_REQ_KEY = 'wp_member_access_pass_required_v1';
     const ADMIN_PASS = 'WP210911.pw';
     const WEEKLY_LIMIT = 2;
 
@@ -634,6 +743,10 @@
       sessions: [],
       archive: [],
       zumba: { ...DEFAULT_ZUMBA_ANNOUNCEMENT },
+      members: [],
+      memberVerificationEnabled: false,
+      memberAccessPass: DEFAULT_MEMBER_ACCESS_PASS,
+      memberAccessPassRequired: true,
       simulationMode: 'auto'
     };
     let selectedDay = getTurkeyDay();
@@ -647,6 +760,10 @@
       }));
       localStorage.setItem(ARCHIVE_KEY, JSON.stringify(state.archive));
       localStorage.setItem(ZUMBA_KEY, JSON.stringify(state.zumba));
+      localStorage.setItem(MEMBERS_KEY, JSON.stringify(state.members));
+      localStorage.setItem(MEMBER_VERIFY_KEY, JSON.stringify(state.memberVerificationEnabled));
+      localStorage.setItem(ACCESS_PASS_KEY, String(state.memberAccessPass || DEFAULT_MEMBER_ACCESS_PASS));
+      localStorage.setItem(ACCESS_PASS_REQ_KEY, JSON.stringify(state.memberAccessPassRequired !== false));
     }
 
     function loadLocalFallback() {
@@ -689,6 +806,241 @@
         }
       } catch (e) {}
       return { ...DEFAULT_ZUMBA_ANNOUNCEMENT };
+    }
+
+    function loadLocalMembers() {
+      try {
+        const raw = localStorage.getItem(MEMBERS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function loadLocalMemberVerificationEnabled() {
+      try {
+        const raw = localStorage.getItem(MEMBER_VERIFY_KEY);
+        if (raw !== null) return JSON.parse(raw) === true;
+      } catch (e) {}
+      return false;
+    }
+
+    function loadLocalAccessPass() {
+      try {
+        const raw = localStorage.getItem(ACCESS_PASS_KEY);
+        if (raw && raw.trim()) return raw.trim();
+      } catch (e) {}
+      return DEFAULT_MEMBER_ACCESS_PASS;
+    }
+
+    function loadLocalAccessPassRequired() {
+      try {
+        const raw = localStorage.getItem(ACCESS_PASS_REQ_KEY);
+        if (raw !== null) return JSON.parse(raw) !== false;
+      } catch (e) {}
+      return true;
+    }
+
+    function syncMemberPassControls() {
+      const reqCb = document.getElementById('accessPassRequiredInput');
+      const passInp = document.getElementById('memberAccessPassSettingInput');
+      const passBox = document.getElementById('memberPassFieldBox');
+      const passField = document.getElementById('memberAccessPass');
+      const required = state.memberAccessPassRequired !== false;
+
+      if (reqCb) reqCb.checked = required;
+      if (passInp) passInp.value = state.memberAccessPass || DEFAULT_MEMBER_ACCESS_PASS;
+      if (passBox) passBox.classList.toggle('hidden', !required);
+      if (passField) passField.required = required;
+    }
+
+    function toggleAccessPassRequired(checked) {
+      state.memberAccessPassRequired = Boolean(checked);
+      saveLocalFallback();
+      syncMemberPassControls();
+      showToast(state.memberAccessPassRequired ? 'Randevu giriş şifresi zorunlu yapıldı.' : 'Randevu giriş şifresi kapatıldı.');
+    }
+
+    function saveMemberAccessPass() {
+      const inp = document.getElementById('memberAccessPassSettingInput');
+      const val = (inp?.value || '').trim();
+      if (!val) {
+        showToast('Üye şifresi boş bırakılamaz.');
+        return;
+      }
+      state.memberAccessPass = val;
+      saveLocalFallback();
+      showToast('Üye giriş şifresi güncellendi.');
+    }
+
+    function updateMemberCountBadge() {
+      const badge = document.getElementById('adminMemberCountBadge');
+      if (badge) badge.textContent = String((state.members || []).length);
+    }
+
+    function validateRegisteredMember(phone) {
+      if (state.memberVerificationEnabled !== true) {
+        return { ok: true };
+      }
+      const list = state.members || [];
+      if (!list.length) {
+        return { ok: true };
+      }
+      const phoneClean = normalizePhone(phone);
+      const matchedByPhone = list.find(m => normalizePhone(m.phone) === phoneClean);
+      if (!matchedByPhone) {
+        return {
+          ok: false,
+          message: 'Bu telefon numarası kayıtlı üye listesinde bulunamadı.'
+        };
+      }
+      return { ok: true, member: matchedByPhone };
+    }
+
+    function renderMembersAdmin() {
+      updateMemberCountBadge();
+      syncMemberPassControls();
+      const verifyCb = document.getElementById('memberVerificationEnabledInput');
+      if (verifyCb) verifyCb.checked = state.memberVerificationEnabled === true;
+
+      const listEl = document.getElementById('adminMembersList');
+      if (!listEl) return;
+
+      const members = state.members || [];
+      if (!members.length) {
+        listEl.innerHTML = `<div class="rounded-xl bg-wpSurface border border-white/10 p-4 text-xs text-zinc-400">Henüz kayıtlı üye eklenmemiş. İstersen aşağıdan üye ekleyebilir veya yalnızca üye şifresi ile devam edebilirsin.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = members.map(m => `
+        <div class="rounded-xl bg-wpSurface border border-white/10 px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold text-white">${escapeHtml(m.name)}</span>
+            <span class="text-pink-300 ml-2.5">${escapeHtml(m.phone)}</span>
+          </div>
+          <button onclick="deleteMember('${m.id}')" class="text-rose-400 hover:underline font-semibold cursor-pointer">
+            Sil
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleMemberVerification(enabled) {
+      state.memberVerificationEnabled = Boolean(enabled);
+      saveLocalFallback();
+      showToast(state.memberVerificationEnabled ? 'Telefon listesi kontrolü açıldı.' : 'Telefon listesi kontrolü kapatıldı.');
+    }
+
+    async function addSingleMember(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('newMemberName');
+      const phoneInput = document.getElementById('newMemberPhone');
+      const name = (nameInput?.value || '').trim();
+      const phone = (phoneInput?.value || '').trim();
+      const phoneClean = normalizePhone(phone);
+
+      if (name.length < 2 || phoneClean.length < 10) {
+        showToast('Geçerli bir Ad Soyad ve telefon numarası girin.');
+        return;
+      }
+
+      const existingIdx = (state.members || []).findIndex(m => normalizePhone(m.phone) === phoneClean);
+      const record = {
+        id: existingIdx >= 0 ? state.members[existingIdx].id : 'mem-' + Date.now(),
+        name,
+        phone
+      };
+
+      if (existingIdx >= 0) {
+        state.members[existingIdx] = record;
+      } else {
+        state.members.push(record);
+      }
+
+      if (supabaseClient) {
+        await supabaseClient.from('wp_members').upsert({
+          id: record.id,
+          member_name: record.name,
+          member_phone: record.phone
+        }, { onConflict: 'id' });
+      }
+
+      saveLocalFallback();
+      nameInput.value = '';
+      phoneInput.value = '';
+      renderMembersAdmin();
+      showToast(`${name} kayıtlı üye listesine eklendi.`);
+    }
+
+    async function importBulkMembers() {
+      const textarea = document.getElementById('bulkMembersTextarea');
+      const raw = (textarea?.value || '').trim();
+      if (!raw) {
+        showToast('Lütfen en az bir üye satırı girin.');
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let addedCount = 0;
+      const upserts = [];
+
+      lines.forEach((line, idx) => {
+        const parts = line.split(/[,;\t|]+/).map(p => p.trim()).filter(Boolean);
+        let name = '';
+        let phone = '';
+        if (parts.length >= 2) {
+          name = parts[0];
+          phone = parts[1];
+        } else {
+          const phoneMatch = line.match(/(\+?\d[\d\s()-]{8,})/);
+          if (phoneMatch) {
+            phone = phoneMatch[1].trim();
+            name = line.replace(phoneMatch[1], '').replace(/[-–:|,]+$/, '').trim();
+          }
+        }
+        const phoneClean = normalizePhone(phone);
+        if (!name || phoneClean.length < 10) return;
+
+        const existingIdx = (state.members || []).findIndex(m => normalizePhone(m.phone) === phoneClean);
+        const rec = {
+          id: existingIdx >= 0 ? state.members[existingIdx].id : `mem-${Date.now()}-${idx}`,
+          name,
+          phone
+        };
+        if (existingIdx >= 0) {
+          state.members[existingIdx] = rec;
+        } else {
+          state.members.push(rec);
+        }
+        upserts.push({ id: rec.id, member_name: rec.name, member_phone: rec.phone });
+        addedCount += 1;
+      });
+
+      if (!addedCount) {
+        showToast('Geçerli "Ad Soyad, Telefon" satırı bulunamadı.');
+        return;
+      }
+
+      if (supabaseClient && upserts.length) {
+        await supabaseClient.from('wp_members').upsert(upserts, { onConflict: 'id' });
+      }
+
+      saveLocalFallback();
+      textarea.value = '';
+      renderMembersAdmin();
+      showToast(`${addedCount} üye kayıtlı listeye işlendi.`);
+    }
+
+    async function deleteMember(memberId) {
+      state.members = (state.members || []).filter(m => m.id !== memberId);
+      if (supabaseClient) {
+        await supabaseClient.from('wp_members').delete().eq('id', memberId);
+      }
+      saveLocalFallback();
+      renderMembersAdmin();
+      showToast('Üye listeden çıkarıldı.');
     }
 
     function formatDaysTextTR(dayIds) {
@@ -791,6 +1143,10 @@
         state.sessions = loadLocalFallback();
         state.archive = loadLocalArchive();
         state.zumba = loadLocalZumbaAnnouncement();
+        state.members = loadLocalMembers();
+        state.memberVerificationEnabled = loadLocalMemberVerificationEnabled();
+        state.memberAccessPass = loadLocalAccessPass();
+        state.memberAccessPassRequired = loadLocalAccessPassRequired();
         renderAll();
         return;
       }
@@ -803,6 +1159,10 @@
         state.sessions = loadLocalFallback();
         state.archive = loadLocalArchive();
         state.zumba = loadLocalZumbaAnnouncement();
+        state.members = loadLocalMembers();
+        state.memberVerificationEnabled = loadLocalMemberVerificationEnabled();
+        state.memberAccessPass = loadLocalAccessPass();
+        state.memberAccessPassRequired = loadLocalAccessPassRequired();
         renderAll();
         return;
       }
@@ -817,8 +1177,12 @@
         .select('*')
         .order('created_at', { ascending: true });
 
+      const { data: membersData } = await supabaseClient
+        .from('wp_members')
+        .select('*');
+
       const bySession = {};
-      const archiveList = [];
+      const activeList = [];
       const sessionMap = {};
       sessionsData.forEach(s => { sessionMap[s.id] = s; });
 
@@ -835,10 +1199,12 @@
           name: b.member_name,
           phone: b.member_phone,
           createdAt: b.created_time,
-          dateKey
+          dateKey,
+          lateCancel: false,
+          cancelStatusText: ''
         };
         bySession[b.session_id].push(item);
-        archiveList.push(item);
+        activeList.push(item);
       });
 
       state.sessions = sessionsData.map(s => ({
@@ -850,18 +1216,45 @@
         bookings: bySession[s.id] || []
       }));
 
+      // Son 3 saat iptal arşiv kayıtlarını koru; aktif kayıtlarla birleştir
       const localArch = loadLocalArchive();
       const mergedMap = {};
-      [...localArch, ...archiveList].forEach(rec => {
-        if (rec && rec.id) mergedMap[rec.id] = rec;
+      localArch.forEach(rec => {
+        if (rec && rec.id && rec.lateCancel === true) {
+          mergedMap[rec.id] = rec;
+        }
+      });
+      activeList.forEach(rec => {
+        if (rec && rec.id) {
+          mergedMap[rec.id] = {
+            ...rec,
+            lateCancel: false,
+            cancelStatusText: ''
+          };
+        }
       });
       state.archive = Object.values(mergedMap);
+
       state.zumba = loadLocalZumbaAnnouncement();
+      state.memberVerificationEnabled = loadLocalMemberVerificationEnabled();
+      state.memberAccessPass = loadLocalAccessPass();
+      state.memberAccessPassRequired = loadLocalAccessPassRequired();
+
+      if (Array.isArray(membersData) && membersData.length) {
+        state.members = membersData.map(m => ({
+          id: m.id,
+          name: m.member_name,
+          phone: m.member_phone
+        }));
+      } else {
+        state.members = loadLocalMembers();
+      }
 
       saveLocalFallback();
       renderAll();
       if (isAdminLoggedIn) {
         renderAdminSessions();
+        renderMembersAdmin();
         renderMonthlyArchive();
         populateZumbaForm();
       }
@@ -873,6 +1266,7 @@
         .channel('wp-live-sync')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'wp_sessions' }, () => refreshFromCloud())
         .on('postgres_changes', { event: '*', schema: 'public', table: 'wp_bookings' }, () => refreshFromCloud())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'wp_members' }, () => refreshFromCloud())
         .subscribe();
     }
 
@@ -924,7 +1318,6 @@
       return map[trDateStr] ?? now.getDay();
     }
 
-    // Bugünün seçili gününde ders saatinin geçip geçmediğini kontrol eder (HH:MM)
     function isSessionPassedToday(session) {
       if (!session || session.day !== getTurkeyDay()) return false;
       const parts = String(session.time || '').split(':');
@@ -937,6 +1330,24 @@
       const nowMinutes = now.hour * 60 + now.minute;
       const sessionMinutes = sHour * 60 + sMin;
       return nowMinutes >= sessionMinutes;
+    }
+
+    // İptal anında ders başlangıcına 3 saatten (180 dk) az kalıp kalmadığını kontrol eder
+    function isWithinThreeHoursOfSession(session) {
+      if (!session) return false;
+      const todayDay = getTurkeyDay();
+      if (session.day !== todayDay) return false;
+      const parts = String(session.time || '').split(':');
+      if (parts.length < 2) return false;
+      const sHour = Number(parts[0]);
+      const sMin = Number(parts[1]);
+      if (Number.isNaN(sHour) || Number.isNaN(sMin)) return false;
+
+      const now = getTurkeyNowParts();
+      const nowMinutes = now.hour * 60 + now.minute;
+      const sessionMinutes = sHour * 60 + sMin;
+      const diffMinutes = sessionMinutes - nowMinutes;
+      return diffMinutes <= 180;
     }
 
     function getCurrentMondayToSundayStartKey() {
@@ -973,6 +1384,7 @@
       state.sessions.forEach(s => {
         (s.bookings || []).forEach(b => {
           allRecords.push({
+            id: b.id,
             name: b.name,
             phone: b.phone,
             dateKey: b.dateKey || todayKey
@@ -980,11 +1392,23 @@
         });
       });
 
+      // Son 3 saat kala iptal edilen kayıtlar da haftalık haktan düşülür
+      (state.archive || []).forEach(r => {
+        if (r && r.lateCancel === true) {
+          allRecords.push({
+            id: r.id,
+            name: r.name,
+            phone: r.phone,
+            dateKey: r.dateKey || todayKey
+          });
+        }
+      });
+
       const seenIds = new Set();
       return allRecords.filter(r => {
-        const key = `${normalizeName(r.name)}|${normalizePhone(r.phone)}|${r.dateKey}`;
-        if (seenIds.has(key)) return false;
-        seenIds.add(key);
+        const uniqueKey = r.id ? `id:${r.id}` : `npd:${normalizeName(r.name)}|${normalizePhone(r.phone)}|${r.dateKey}`;
+        if (seenIds.has(uniqueKey)) return false;
+        seenIds.add(uniqueKey);
 
         if (r.dateKey < weekStartKey) return false;
         const nameMatch = targetName.length >= 2 && normalizeName(r.name) === targetName;
@@ -1242,11 +1666,14 @@
       }
 
       activeBookingSessionId = sessionId;
+      syncMemberPassControls();
       const dayName = DAYS.find(d => d.id === session.day)?.name || '';
       document.getElementById('modalSessionTitle').textContent = `${session.title} — ${session.time}`;
       document.getElementById('modalSessionMeta').textContent = `${dayName} • Kalan yer: ${session.capacity - session.bookings.length} / ${session.capacity}`;
       document.getElementById('memberName').value = '';
       document.getElementById('memberPhone').value = '';
+      const passInput = document.getElementById('memberAccessPass');
+      if (passInput) passInput.value = '';
       document.getElementById('bookingError').classList.add('hidden');
 
       const modal = document.getElementById('bookingModal');
@@ -1296,6 +1723,16 @@
       const phoneRaw = document.getElementById('memberPhone').value.trim();
       const phoneClean = normalizePhone(phoneRaw);
 
+      if (state.memberAccessPassRequired !== false) {
+        const enteredPass = (document.getElementById('memberAccessPass')?.value || '').trim();
+        const expectedPass = state.memberAccessPass || DEFAULT_MEMBER_ACCESS_PASS;
+        if (enteredPass !== expectedPass) {
+          errEl.textContent = 'Üye giriş şifresi hatalı. Randevu almak için üyelere özel şifreyi girin.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+      }
+
       if (name.length < 2) {
         errEl.textContent = 'Lütfen geçerli bir Ad Soyad girin.';
         errEl.classList.remove('hidden');
@@ -1304,6 +1741,13 @@
 
       if (phoneClean.length < 10) {
         errEl.textContent = 'Lütfen geçerli bir telefon numarası girin.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const memberCheck = validateRegisteredMember(phoneRaw);
+      if (!memberCheck.ok) {
+        errEl.textContent = memberCheck.message;
         errEl.classList.remove('hidden');
         return;
       }
@@ -1334,7 +1778,7 @@
         created_time: createdClock
       };
 
-      const archiveRecord = {
+      const bookingItem = {
         id: newBooking.id,
         sessionId: session.id,
         sessionDay: session.day,
@@ -1343,7 +1787,9 @@
         name,
         phone: phoneRaw,
         createdAt: createdClock,
-        dateKey: nowParts.dateKey
+        dateKey: nowParts.dateKey,
+        lateCancel: false,
+        cancelStatusText: ''
       };
 
       if (supabaseClient) {
@@ -1354,12 +1800,12 @@
           errEl.classList.remove('hidden');
           return;
         }
-        state.archive.push(archiveRecord);
+        state.archive.push(bookingItem);
         saveLocalFallback();
         await refreshFromCloud();
       } else {
-        session.bookings.push(archiveRecord);
-        state.archive.push(archiveRecord);
+        session.bookings.push(bookingItem);
+        state.archive.push(bookingItem);
         saveLocalFallback();
         btn.disabled = false;
         renderSessions();
@@ -1390,6 +1836,7 @@
 
       if (isAdminLoggedIn) {
         renderAdminSessions();
+        renderMembersAdmin();
         renderMonthlyArchive();
         populateZumbaForm();
       }
@@ -1403,14 +1850,17 @@
 
     function switchAdminTab(tab) {
       const isSchedule = tab === 'schedule';
+      const isMembers = tab === 'members';
       const isAnnouncement = tab === 'announcement';
       const isArchive = tab === 'archive';
 
       document.getElementById('adminScheduleSection').classList.toggle('hidden', !isSchedule);
+      document.getElementById('adminMembersSection').classList.toggle('hidden', !isMembers);
       document.getElementById('adminAnnouncementSection').classList.toggle('hidden', !isAnnouncement);
       document.getElementById('adminArchiveSection').classList.toggle('hidden', !isArchive);
 
       const schedBtn = document.getElementById('tabScheduleBtn');
+      const memBtn = document.getElementById('tabMembersBtn');
       const annBtn = document.getElementById('tabAnnouncementBtn');
       const archBtn = document.getElementById('tabArchiveBtn');
 
@@ -1418,10 +1868,12 @@
       const idleClass = 'px-4 py-2 rounded-xl text-xs font-semibold bg-wpSurface hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer';
 
       schedBtn.className = isSchedule ? activeClass : idleClass;
+      memBtn.className = isMembers ? activeClass : idleClass;
       annBtn.className = isAnnouncement ? activeClass : idleClass;
       archBtn.className = isArchive ? activeClass : idleClass;
 
       if (isSchedule) renderAdminSessions();
+      if (isMembers) renderMembersAdmin();
       if (isAnnouncement) populateZumbaForm();
       if (isArchive) renderMonthlyArchive();
     }
@@ -1435,6 +1887,7 @@
         document.getElementById('adminLoginBox').classList.add('hidden');
         document.getElementById('adminPanelContent').classList.remove('hidden');
         renderAdminSessions();
+        renderMembersAdmin();
         renderMonthlyArchive();
         populateZumbaForm();
       } else {
@@ -1526,18 +1979,66 @@
     }
 
     async function removeBooking(sessionId, bookingId) {
+      const session = state.sessions.find(s => s.id === sessionId);
+      const bookingObj = session?.bookings?.find(b => b.id === bookingId);
+      const lateCancel = session ? isWithinThreeHoursOfSession(session) : false;
+      const nowParts = getTurkeyNowParts();
+      const cancelClock = `${String(nowParts.hour).padStart(2, '0')}:${String(nowParts.minute).padStart(2, '0')}`;
+
       if (supabaseClient) {
         await supabaseClient.from('wp_bookings').delete().eq('id', bookingId);
+        if (lateCancel && bookingObj) {
+          const lateRecord = {
+            ...bookingObj,
+            id: bookingObj.id || ('late-' + Date.now()),
+            sessionId: session.id,
+            sessionDay: session.day,
+            sessionTime: session.time,
+            sessionTitle: session.title,
+            dateKey: bookingObj.dateKey || nowParts.dateKey,
+            cancelledAt: cancelClock,
+            lateCancel: true,
+            cancelStatusText: 'Son 3 Saat İptal'
+          };
+          state.archive = state.archive.filter(r => r.id !== lateRecord.id);
+          state.archive.push(lateRecord);
+        } else {
+          state.archive = state.archive.filter(r => r.id !== bookingId);
+        }
+        saveLocalFallback();
         await refreshFromCloud();
       } else {
-        const session = state.sessions.find(s => s.id === sessionId);
         if (!session) return;
         session.bookings = session.bookings.filter(b => b.id !== bookingId);
+        if (lateCancel && bookingObj) {
+          const lateRecord = {
+            ...bookingObj,
+            id: bookingObj.id || ('late-' + Date.now()),
+            sessionId: session.id,
+            sessionDay: session.day,
+            sessionTime: session.time,
+            sessionTitle: session.title,
+            dateKey: bookingObj.dateKey || nowParts.dateKey,
+            cancelledAt: cancelClock,
+            lateCancel: true,
+            cancelStatusText: 'Son 3 Saat İptal'
+          };
+          state.archive = state.archive.filter(r => r.id !== lateRecord.id);
+          state.archive.push(lateRecord);
+        } else {
+          state.archive = state.archive.filter(r => r.id !== bookingId);
+        }
         saveLocalFallback();
         renderSessions();
         renderAdminSessions();
+        renderMonthlyArchive();
       }
-      showToast('Üye kaydı iptal edildi.');
+
+      if (lateCancel) {
+        showToast('Son 3 saat içinde iptal edildi: 1 kişilik yer açıldı, kırmızı notla arşive işlendi ve haktan düşüldü.');
+      } else {
+        showToast('3 saatten önce iptal edildi: 1 kişilik yer açıldı ve arşivden düşüldü.');
+      }
     }
 
     async function resetDefaultSchedule() {
@@ -1557,7 +2058,7 @@
 
     function getArchiveRecordsForMonth(monthKey) {
       const todayKey = getTurkeyNowParts().dateKey;
-      const combined = [...state.archive];
+      const combined = [...(state.archive || [])];
 
       state.sessions.forEach(s => {
         (s.bookings || []).forEach(b => {
@@ -1570,7 +2071,9 @@
             name: b.name,
             phone: b.phone,
             createdAt: b.createdAt,
-            dateKey: b.dateKey || todayKey
+            dateKey: b.dateKey || todayKey,
+            lateCancel: false,
+            cancelStatusText: ''
           });
         });
       });
@@ -1581,7 +2084,9 @@
         if ((r.dateKey || todayKey).startsWith(monthKey)) {
           uniqueById[r.id] = {
             ...r,
-            dateKey: r.dateKey || todayKey
+            dateKey: r.dateKey || todayKey,
+            lateCancel: r.lateCancel === true,
+            cancelStatusText: r.lateCancel === true ? (r.cancelStatusText || 'Son 3 Saat İptal') : ''
           };
         }
       });
@@ -1631,6 +2136,7 @@
 
       const records = getArchiveRecordsForMonth(monthKey);
       const titleText = formatMonthTitleTR(monthKey);
+      const lateCount = records.filter(r => r.lateCancel === true).length;
 
       if (!records.length) {
         container.innerHTML = `
@@ -1657,7 +2163,7 @@
             <div class="font-display text-lg font-extrabold text-white">${escapeHtml(titleText)}</div>
           </div>
           <div class="text-xs text-zinc-300">
-            Toplam Kayıt: <strong class="text-pink-300">${records.length} Kişi</strong> • Aktif Gün: <strong class="text-white">${dateKeys.length} Gün</strong>
+            Toplam Kayıt: <strong class="text-pink-300">${records.length} Kişi</strong> • Son 3 Saat İptal: <strong class="text-rose-400">${lateCount} Kişi</strong>
           </div>
         </div>
         ${dateKeys.map(dk => {
@@ -1667,23 +2173,27 @@
               <div class="flex items-center justify-between border-b border-white/10 pb-2">
                 <span class="text-xs sm:text-sm font-bold text-white">${escapeHtml(formatDateTR(dk))}</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-300 text-xs font-bold">
-                  ${dayItems.length} Kişi
+                  ${dayItems.length} Kayıt
                 </span>
               </div>
               <div class="divide-y divide-white/10">
-                ${dayItems.map((item, idx) => `
-                  <div class="py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div>
-                      <span class="text-pink-300 font-bold mr-1.5">${idx + 1}.</span>
-                      <span class="text-white font-semibold">${escapeHtml(item.name)}</span>
-                      <span class="text-zinc-400 ml-2">${escapeHtml(item.phone)}</span>
+                ${dayItems.map((item, idx) => {
+                  const isLate = item.lateCancel === true;
+                  return `
+                    <div class="py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs ${isLate ? 'text-rose-400' : ''}">
+                      <div>
+                        <span class="${isLate ? 'text-rose-400' : 'text-pink-300'} font-bold mr-1.5">${idx + 1}.</span>
+                        <span class="${isLate ? 'text-rose-400 font-bold' : 'text-white font-semibold'}">${escapeHtml(item.name)}</span>
+                        <span class="${isLate ? 'text-rose-300/90' : 'text-zinc-400'} ml-2">${escapeHtml(item.phone)}</span>
+                        ${isLate ? `<span class="ml-2 px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold">Son 3 Saat İptal</span>` : ''}
+                      </div>
+                      <div class="${isLate ? 'text-rose-300' : 'text-zinc-400'}">
+                        Seans: <strong class="${isLate ? 'text-rose-300' : 'text-zinc-200'}">${escapeHtml(item.sessionTime || '-')}</strong>
+                        <span class="ml-2 ${isLate ? 'text-rose-400/90' : 'text-zinc-500'}">(Kayıt: ${escapeHtml(item.createdAt || '-')}${item.cancelledAt ? ` • İptal: ${escapeHtml(item.cancelledAt)}` : ''})</span>
+                      </div>
                     </div>
-                    <div class="text-zinc-400">
-                      Seans: <strong class="text-zinc-200">${escapeHtml(item.sessionTime || '-')}</strong>
-                      <span class="ml-2 text-zinc-500">(Kayıt: ${escapeHtml(item.createdAt || '-')})</span>
-                    </div>
-                  </div>
-                `).join('')}
+                  `;
+                }).join('')}
               </div>
             </div>
           `;
@@ -1696,6 +2206,7 @@
       const monthKey = picker?.value || getTurkeyNowParts().monthKey;
       const records = getArchiveRecordsForMonth(monthKey);
       const titleText = formatMonthTitleTR(monthKey);
+      const lateCount = records.filter(r => r.lateCancel === true).length;
 
       const groupedByDate = {};
       records.forEach(r => {
@@ -1712,7 +2223,7 @@
               <div class="day-card">
                 <div class="day-header">
                   <span>${escapeHtml(formatDateTR(dk))}</span>
-                  <strong>Toplam: ${list.length} Kişi</strong>
+                  <strong>Toplam: ${list.length} Kayıt</strong>
                 </div>
                 <table>
                   <thead>
@@ -1721,19 +2232,26 @@
                       <th>Ad Soyad</th>
                       <th>Telefon</th>
                       <th>Seans Saati</th>
-                      <th>Kayıt Saati</th>
+                      <th>Durum / Not</th>
                     </tr>
                   </thead>
                   <tbody>
-                    ${list.map((it, i) => `
-                      <tr>
-                        <td>${i + 1}</td>
-                        <td>${escapeHtml(it.name)}</td>
-                        <td>${escapeHtml(it.phone)}</td>
-                        <td>${escapeHtml(it.sessionTime || '-')}</td>
-                        <td>${escapeHtml(it.createdAt || '-')}</td>
-                      </tr>
-                    `).join('')}
+                    ${list.map((it, i) => {
+                      const isLate = it.lateCancel === true;
+                      const rowClass = isLate ? ' class="late-row"' : '';
+                      const statusNote = isLate
+                        ? `Son 3 Saat İptal${it.cancelledAt ? ` (${it.cancelledAt})` : ''} — Haftalık haktan düşüldü`
+                        : `Kayıtlı (${it.createdAt || '-'})`;
+                      return `
+                        <tr${rowClass}>
+                          <td>${i + 1}</td>
+                          <td>${escapeHtml(it.name)}</td>
+                          <td>${escapeHtml(it.phone)}</td>
+                          <td>${escapeHtml(it.sessionTime || '-')}</td>
+                          <td>${escapeHtml(statusNote)}</td>
+                        </tr>
+                      `;
+                    }).join('')}
                   </tbody>
                 </table>
               </div>
@@ -1756,19 +2274,22 @@
           <style>
             body { font-family: Arial, sans-serif; color: #111827; padding: 28px; }
             h1 { margin: 0 0 6px 0; font-size: 22px; color: #9D174D; text-transform: uppercase; }
-            .sub { font-size: 12px; color: #4B5563; margin-bottom: 20px; }
+            .sub { font-size: 12px; color: #4B5563; margin-bottom: 12px; }
+            .pdf-note { background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B; padding: 8px 12px; border-radius: 6px; font-size: 12px; margin-bottom: 18px; }
             .day-card { border: 1px solid #E5E7EB; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; page-break-inside: avoid; }
             .day-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #F3F4F6; }
             table { width: 100%; border-collapse: collapse; font-size: 12px; }
             th, td { border: 1px solid #E5E7EB; padding: 6px 8px; text-align: left; }
             th { background: #FDF2F8; color: #831843; }
+            tr.late-row td { color: #DC2626; font-weight: bold; background: #FEF2F2; }
             .empty { font-size: 13px; color: #6B7280; }
             @media print { body { padding: 10px; } }
           </style>
         </head>
         <body>
           <h1>${escapeHtml(titleText)}</h1>
-          <div class="sub">WOMEN POWER Kadınlara Özel Spor & Pilates Stüdyosu • Toplam Katılım: ${records.length} Kişi</div>
+          <div class="sub">WOMEN POWER Kadınlara Özel Spor & Pilates Stüdyosu • Toplam: ${records.length} Kayıt • Son 3 Saat İptal: ${lateCount}</div>
+          <div class="pdf-note">NOT: 3 saatten önce iptal edilen randevular arşivden düşülür. Son 3 saat kala iptal edilen kayıtlar kırmızı renkle ve "Son 3 Saat İptal" notuyla listelenir ve haftalık haktan düşülür.</div>
           ${daysHtml}
           <script>
             window.onload = function () {
@@ -1905,6 +2426,8 @@
     function renderAll() {
       updateClockAndStatus();
       renderZumbaAnnouncement();
+      updateMemberCountBadge();
+      syncMemberPassControls();
       renderDayTabs();
       renderSessions();
     }
@@ -1913,11 +2436,14 @@
     state.sessions = loadLocalFallback();
     state.archive = loadLocalArchive();
     state.zumba = loadLocalZumbaAnnouncement();
+    state.members = loadLocalMembers();
+    state.memberVerificationEnabled = loadLocalMemberVerificationEnabled();
+    state.memberAccessPass = loadLocalAccessPass();
+    state.memberAccessPassRequired = loadLocalAccessPassRequired();
     renderAll();
     refreshFromCloud();
     setupRealtime();
 
-    // Her 15 saniyede bir Çarşamba/bugün ders saatlerinin geçip geçmediğini tazele
     let lastMinuteKey = '';
     setInterval(() => {
       const now = getTurkeyNowParts();
