@@ -191,7 +191,7 @@
             Çarşamba ve Cuma 18:00'da Zumba Dersi Var!
           </div>
           <p id="zumbaBannerNote" class="text-xs text-pink-200/85">
-            Enerjisini yükseltmek ve biraz dans etmek isteyen bütün üyelerimizi bekliyoruz.
+            Düzenli haftalık duyuru • Gün ve saat değişiklikleri müdür panelinden güncellenir.
           </p>
         </div>
       </div>
@@ -1138,6 +1138,12 @@
       await supabaseClient.from('wp_sessions').upsert(defaults, { onConflict: 'id' });
     }
 
+    // Bugünün tarihine ait aktif kayıtları döndürür (haftalık sıfırlama için)
+    function getActiveBookingsForToday(session) {
+      const todayKey = getTurkeyNowParts().dateKey;
+      return (session.bookings || []).filter(b => (b.dateKey || todayKey) === todayKey);
+    }
+
     async function refreshFromCloud() {
       if (!supabaseClient) {
         state.sessions = loadLocalFallback();
@@ -1216,7 +1222,7 @@
         bookings: bySession[s.id] || []
       }));
 
-      // Son 3 saat iptal arşiv kayıtlarını koru; aktif kayıtlarla birleştir
+      // Son 3 saat iptal arşiv kayıtlarını koru; tüm kayıtları arşive yansıt
       const localArch = loadLocalArchive();
       const mergedMap = {};
       localArch.forEach(rec => {
@@ -1332,7 +1338,6 @@
       return nowMinutes >= sessionMinutes;
     }
 
-    // İptal anında ders başlangıcına 3 saatten (180 dk) az kalıp kalmadığını kontrol eder
     function isWithinThreeHoursOfSession(session) {
       if (!session) return false;
       const todayDay = getTurkeyDay();
@@ -1392,7 +1397,6 @@
         });
       });
 
-      // Son 3 saat kala iptal edilen kayıtlar da haftalık haktan düşülür
       (state.archive || []).forEach(r => {
         if (r && r.lateCancel === true) {
           allRecords.push({
@@ -1557,7 +1561,8 @@
       container.innerHTML = `
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           ${daySessions.map(s => {
-            const bookedCount = s.bookings.length;
+            const activeTodayBookings = isToday ? getActiveBookingsForToday(s) : [];
+            const bookedCount = activeTodayBookings.length;
             const remaining = Math.max(0, s.capacity - bookedCount);
             const isFull = bookedCount >= s.capacity;
             const isPassed = isSessionPassedToday(s);
@@ -1659,7 +1664,8 @@
         return;
       }
 
-      if (session.bookings.length >= session.capacity) {
+      const activeBookings = getActiveBookingsForToday(session);
+      if (activeBookings.length >= session.capacity) {
         showToast('Bu seansın kontenjanı doldu.');
         renderSessions();
         return;
@@ -1669,7 +1675,7 @@
       syncMemberPassControls();
       const dayName = DAYS.find(d => d.id === session.day)?.name || '';
       document.getElementById('modalSessionTitle').textContent = `${session.title} — ${session.time}`;
-      document.getElementById('modalSessionMeta').textContent = `${dayName} • Kalan yer: ${session.capacity - session.bookings.length} / ${session.capacity}`;
+      document.getElementById('modalSessionMeta').textContent = `${dayName} • Kalan yer: ${session.capacity - activeBookings.length} / ${session.capacity}`;
       document.getElementById('memberName').value = '';
       document.getElementById('memberPhone').value = '';
       const passInput = document.getElementById('memberAccessPass');
@@ -1712,7 +1718,8 @@
         return;
       }
 
-      if (session.bookings.length >= session.capacity) {
+      const activeBookings = getActiveBookingsForToday(session);
+      if (activeBookings.length >= session.capacity) {
         errEl.textContent = 'Üzgünüz, bu seansın kontenjanı az önce doldu.';
         errEl.classList.remove('hidden');
         renderSessions();
@@ -1752,7 +1759,7 @@
         return;
       }
 
-      const duplicate = session.bookings.some(b => normalizePhone(b.phone) === phoneClean);
+      const duplicate = activeBookings.some(b => normalizePhone(b.phone) === phoneClean);
       if (duplicate) {
         errEl.textContent = 'Bu telefon numarası ile bu seansa zaten kayıt yapılmış.';
         errEl.classList.remove('hidden');
@@ -1928,9 +1935,10 @@
       const timeVal = document.getElementById(`edit-time-${sessionId}`).value;
       const titleVal = document.getElementById(`edit-title-${sessionId}`).value.trim() || 'Pilates Seansı';
       const capVal = Math.max(1, Number(document.getElementById(`edit-cap-${sessionId}`).value) || session.capacity);
+      const activeBookingsCount = getActiveBookingsForToday(session).length;
 
-      if (capVal < session.bookings.length) {
-        showToast(`Mevcut ${session.bookings.length} kayıt olduğu için kontenjan ${session.bookings.length}'den küçük olamaz.`);
+      if (capVal < activeBookingsCount) {
+        showToast(`Bugünkü ${activeBookingsCount} kayıt olduğu için kontenjan ${activeBookingsCount}'den küçük olamaz.`);
         return;
       }
 
@@ -2304,6 +2312,8 @@
 
     function renderAdminSessions() {
       const dayName = DAYS.find(d => d.id === selectedDay)?.name || '';
+      const todayId = getTurkeyDay();
+      const isToday = selectedDay === todayId;
       document.getElementById('adminSelectedDayLabel').textContent = `${dayName} • Toplam Ders: ${state.sessions.filter(s => s.day === selectedDay).length}`;
       const listEl = document.getElementById('adminSessionsList');
 
@@ -2316,7 +2326,9 @@
         return;
       }
 
-      listEl.innerHTML = daySessions.map(s => `
+      listEl.innerHTML = daySessions.map(s => {
+        const visibleBookings = isToday ? getActiveBookingsForToday(s) : [];
+        return `
         <div class="bg-wpSurface border border-white/10 rounded-2xl p-4 space-y-3">
           <div class="grid sm:grid-cols-12 gap-2 items-center">
             <input
@@ -2343,7 +2355,7 @@
               />
             </div>
             <div class="sm:col-span-4 flex items-center justify-end gap-2">
-              <span class="text-[11px] text-pink-300 font-semibold mr-auto">${s.bookings.length}/${s.capacity} dolu</span>
+              <span class="text-[11px] text-pink-300 font-semibold mr-auto">${visibleBookings.length}/${s.capacity} dolu</span>
               <button onclick="updateSessionDetails('${s.id}')" class="px-3 py-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 border border-pink-500/40 text-pink-200 text-xs font-semibold cursor-pointer">
                 Kaydet
               </button>
@@ -2354,9 +2366,9 @@
           </div>
 
           ${
-            s.bookings.length
+            visibleBookings.length
               ? `<div class="divide-y divide-white/10 border-t border-white/10 pt-2">
-                   ${s.bookings.map(b => `
+                   ${visibleBookings.map(b => `
                      <div class="py-1.5 flex items-center justify-between text-xs">
                        <div>
                          <span class="text-white font-semibold">${escapeHtml(b.name)}</span>
@@ -2369,10 +2381,11 @@
                      </div>
                    `).join('')}
                  </div>`
-              : `<p class="text-xs text-zinc-500">Henüz kayıtlı üye yok.</p>`
+              : `<p class="text-xs text-zinc-500">${isToday ? 'Bugün için henüz kayıtlı üye yok.' : 'Bu gün için aktif kayıt yok (geçmiş kayıtlar Aylık Katılım Arşivinde görünür).'}</p>`
           }
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function updateClockAndStatus() {
